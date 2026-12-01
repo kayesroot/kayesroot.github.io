@@ -242,6 +242,7 @@
     { label: "Go → Projects", run: () => (location.hash = "#projects") },
     { label: "Go → Education", run: () => (location.hash = "#education") },
     { label: "Go → Terminal", run: () => (location.hash = "#terminal") },
+    { label: "Go → Chat", run: () => (location.hash = "#chat") },
     { label: "Go → Contact", run: () => (location.hash = "#contact") },
     { label: "Copy email", run: () => $("#copy-email")?.click() },
     { label: "Open GitHub", run: () => open(S.person.github, "_blank", "noopener") },
@@ -284,6 +285,114 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.classList.contains("open") ? closePalette() : openPalette(); }
     if (e.key === "Escape") { closePalette(); closeCase(); }
   });
+
+  /* ---------- Telegram chat ---------- */
+  (function initChat() {
+    const endpoint = (S.person.telegramEndpoint || "").trim();
+    const chatLog = $("#chat-log");
+    const chatForm = $("#chat-form");
+    if (!chatLog || !chatForm) return;
+
+    const nameInput = $("#chat-name");
+    const contactInput = $("#chat-contact");
+    const msgInput = $("#chat-input");
+    const sendBtn = $("#chat-send");
+    if (nameInput) nameInput.value = localStorage.getItem("kayes_chat_name") || "";
+    if (contactInput) contactInput.value = localStorage.getItem("kayes_chat_contact") || "";
+
+    let sessionId = localStorage.getItem("kayes_chat_session") || "";
+    let lastReplyTs = Number(localStorage.getItem("kayes_chat_after") || "0") || 0;
+    let sending = false;
+    let pollTimer = 0;
+    let pollInflight = false;
+    const seenReplies = new Set();
+
+    bubble("bot", "kayes.ai", "Hey — leave your name, contact, and a message. Kayes will reply here shortly.");
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const name = (nameInput?.value || "").trim();
+      const contact = (contactInput?.value || "").trim();
+      const message = (msgInput?.value || "").trim();
+      if (!name || !contact) {
+        bubble("bot", "kayes.ai", "Add your name and email/phone so Kayes can reach you.");
+        (name ? contactInput : nameInput)?.focus();
+        return;
+      }
+      if (!message) return;
+      if (!endpoint) {
+        bubble("bot", "kayes.ai", "Chat is offline right now. Email " + S.person.email);
+        return;
+      }
+
+      localStorage.setItem("kayes_chat_name", name);
+      localStorage.setItem("kayes_chat_contact", contact);
+      msgInput.value = "";
+      bubble("user", "you", message);
+
+      sending = true;
+      if (sendBtn) sendBtn.disabled = true;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message, name, contact, sessionId: sessionId || undefined, page: location.href }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || ("HTTP " + res.status));
+        if (data.sessionId) {
+          sessionId = data.sessionId;
+          localStorage.setItem("kayes_chat_session", sessionId);
+        }
+        bubble("bot", "kayes.ai", "Got it — Kayes will reply shortly.");
+        startPolling();
+      } catch (err) {
+        bubble("bot", "kayes.ai", "Couldn't send. Try again or email " + S.person.email + ".");
+      } finally {
+        sending = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    });
+
+    function bubble(role, who, text) {
+      const el = document.createElement("div");
+      el.className = "chat-bubble " + role + (who === "Kayes" ? " kayes" : "");
+      el.innerHTML = `<span class="who">${escapeHtml(who)}</span>${escapeHtml(text)}`;
+      chatLog.appendChild(el);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function startPolling() {
+      if (pollTimer || !endpoint) return;
+      const tick = async () => {
+        if (!sessionId || pollInflight) return;
+        pollInflight = true;
+        try {
+          const res = await fetch(`${endpoint}?session=${encodeURIComponent(sessionId)}&after=${lastReplyTs}`);
+          const data = await res.json().catch(() => ({}));
+          if (!data.ok || !Array.isArray(data.messages)) return;
+          for (const m of data.messages) {
+            if (!m || !m.text) continue;
+            const id = String(m.id || `${m.ts}:${m.text}`);
+            if (seenReplies.has(id)) continue;
+            seenReplies.add(id);
+            bubble("bot", "Kayes", m.text);
+            if (m.ts > lastReplyTs) lastReplyTs = m.ts;
+          }
+          localStorage.setItem("kayes_chat_after", String(lastReplyTs));
+        } catch (_) {
+          /* ignore */
+        } finally {
+          pollInflight = false;
+        }
+      };
+      tick();
+      pollTimer = setInterval(tick, 2000);
+    }
+
+    if (sessionId) startPolling();
+  })();
 
   /* ---------- local terminal ---------- */
   const log = $("#term-log");

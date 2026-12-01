@@ -15,6 +15,8 @@ window.SITE = {
     email: "kayes.root@gmail.com",
     linkedin: "https://www.linkedin.com/in/shakhawath-hussain-kayes/",
     github: "https://github.com/K4Y35",
+    // Cloudflare Worker that forwards chat → Telegram (secrets stay on Worker)
+    telegramEndpoint: "https://kayes-portfolio-telegram.kayesroot.workers.dev",
     cvPath: "assets/Shakhawath_Hussain_Kayes_CV.pdf",
     availability: "Available for remote work",
     tagline: "I build fintech, ecommerce and real-time WebRTC platforms, end to end.",

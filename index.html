@@ -77,6 +77,7 @@
             <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#chat">Chat</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -93,6 +94,7 @@
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#terminal">Terminal</a>
+        <a href="#chat">Chat</a>
         <a href="#contact">Contact</a>
       </div>
     </header>
@@ -449,6 +451,40 @@
         </div>
       </section>
 
+      <!-- CHAT → Telegram (via Cloudflare Worker) -->
+      <section id="chat">
+        <div class="container">
+          <header class="section-head">
+            <p class="mono-label">// chat</p>
+            <h2 class="decode-target">Message Kayes</h2>
+            <p>Leave your name, contact, and a short note — I’ll reply here when I’m online.</p>
+          </header>
+          <div class="glass chat-shell reveal">
+            <div class="chat-top">
+              <span class="chat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>kayes.ai</strong>
+                <span class="chat-sub">portfolio chat</span>
+              </div>
+            </div>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <form class="chat-form" id="chat-form" autocomplete="on">
+              <div class="chat-fields">
+                <label class="sr-only" for="chat-name">Your name</label>
+                <input id="chat-name" name="name" type="text" placeholder="Your name" required maxlength="80" />
+                <label class="sr-only" for="chat-contact">Email or phone</label>
+                <input id="chat-contact" name="contact" type="text" placeholder="Email or phone" required maxlength="120" />
+              </div>
+              <div class="chat-compose">
+                <label class="sr-only" for="chat-input">Message</label>
+                <input id="chat-input" name="message" type="text" placeholder="Write a message…" required maxlength="2000" />
+                <button class="btn btn-primary" type="submit" id="chat-send">Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- 06 CONTACT -->
       <section id="contact">
         <div class="container">
@@ -462,6 +498,7 @@
             <div class="contact-actions">
               <a class="btn btn-primary magnetic" href="mailto:kayes.root@gmail.com" aria-label="Email Kayes">Email me</a>
               <button class="btn btn-ghost magnetic" type="button" id="copy-email" aria-label="Copy email address">Copy email</button>
+              <a class="btn btn-ghost magnetic" href="#chat" aria-label="Open chat with Kayes">Chat</a>
               <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/shakhawath-hussain-kayes/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">LinkedIn</a>
               <a class="btn btn-ghost magnetic" href="https://github.com/K4Y35" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">GitHub</a>
               <a class="btn btn-ghost magnetic" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download aria-label="Download CV PDF">Download CV</a>

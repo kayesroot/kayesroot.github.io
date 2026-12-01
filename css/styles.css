@@ -159,6 +159,29 @@ section{padding:4.5rem 0;position:relative;z-index:1}
 .mini-term input{flex:1;border:0;background:transparent;color:var(--text);font:inherit}
 .mini-term input:focus{outline:none}
 
+/* Chat → Telegram */
+.chat-shell{padding:0;overflow:hidden;max-width:720px}
+.chat-top{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;border-bottom:1px solid var(--border);font-family:var(--font-mono)}
+.chat-top strong{display:block;font-size:.9rem}
+.chat-sub{display:block;font-size:.7rem;color:var(--muted);font-weight:400}
+.chat-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex-shrink:0}
+.chat-log{min-height:220px;max-height:360px;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;background:linear-gradient(180deg,rgba(34,211,238,.03),transparent 40%),rgba(0,0,0,.15)}
+.chat-bubble{max-width:min(92%,34rem);padding:.7rem .85rem;border-radius:12px;font-size:.9rem;line-height:1.45;white-space:pre-wrap;border:1px solid var(--border)}
+.chat-bubble.bot{align-self:flex-start;background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.22)}
+.chat-bubble.user{align-self:flex-end;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3)}
+.chat-bubble .who{display:block;font-family:var(--font-mono);font-size:.68rem;color:var(--cyan);margin-bottom:.25rem}
+.chat-bubble.user .who{color:var(--violet);text-align:right}
+.chat-bubble.kayes{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.chat-bubble.kayes .who{color:var(--green)}
+.chat-form{display:flex;flex-direction:column;gap:.55rem;padding:.85rem 1rem 1rem;border-top:1px solid var(--border)}
+.chat-fields{display:grid;gap:.55rem}
+@media (min-width:560px){.chat-fields{grid-template-columns:1fr 1fr}}
+.chat-compose{display:flex;gap:.55rem}
+.chat-form input{width:100%;min-width:0;border:1px solid var(--border);background:var(--bg-0);color:var(--text);padding:.7rem .85rem;border-radius:10px;font-family:var(--font-sans);font-size:.92rem}
+.chat-compose input{flex:1}
+.chat-form input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.chat-form .btn{flex-shrink:0}
+
 .contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
 .contact-note{color:var(--muted);margin:.75rem 0 0}
 .footer{border-top:1px solid var(--border);padding:1.5rem 0 5rem;color:var(--muted);font-size:.85rem}
