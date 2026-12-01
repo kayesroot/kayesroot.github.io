@@ -1,138 +1,114 @@
 /**
- * Lightweight particle network (WebRTC-mesh vibe).
- * Lazy-friendly: only runs when motion is allowed and canvas is present.
+ * Hero WebRTC-style mesh — rAF, pause offscreen, DPR-aware, mouse packets.
  */
 (function () {
   const canvas = document.getElementById("hero-canvas");
   if (!canvas) return;
-
-  const reduce =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    window.matchMedia("(pointer: coarse)").matches;
-
-  if (reduce) {
-    canvas.style.display = "none";
-    return;
-  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduce || coarse || saveData) { canvas.style.display = "none"; return; }
 
   const ctx = canvas.getContext("2d", { alpha: true });
-  let nodes = [];
-  let raf = 0;
-  let w = 0;
-  let h = 0;
-  let mouse = { x: null, y: null };
-  const MAX = 55;
+  let nodes = [], raf = 0, w = 0, h = 0, running = false;
+  const mouse = { x: null, y: null };
+  const packets = [];
+
+  function countFor(area) {
+    return Math.max(18, Math.min(70, Math.floor(area / 14000)));
+  }
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    w = canvas.width = Math.floor(rect.width * devicePixelRatio);
-    h = canvas.height = Math.floor(rect.height * devicePixelRatio);
-    canvas.style.width = rect.width + "px";
-    canvas.style.height = rect.height + "px";
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-    if (!nodes.length) seed();
+    const parent = canvas.parentElement;
+    const rect = parent.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = rect.width; h = rect.height;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
   }
 
   function seed() {
-    const count = Math.min(MAX, Math.floor((w * h) / (14000 * devicePixelRatio * devicePixelRatio)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * (w / devicePixelRatio),
-      y: Math.random() * (h / devicePixelRatio),
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 0.6,
+    const n = countFor(w * h);
+    nodes = Array.from({ length: n }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: (Math.random() - 0.5) * 0.32,
+      r: Math.random() * 1.5 + 0.6,
     }));
+    packets.length = 0;
+    for (let i = 0; i < Math.min(10, Math.floor(n / 5)); i++) {
+      packets.push({ a: (Math.random() * n) | 0, b: (Math.random() * n) | 0, t: Math.random() });
+    }
   }
 
   function step() {
-    const width = w / devicePixelRatio;
-    const height = h / devicePixelRatio;
-    ctx.clearRect(0, 0, width, height);
-
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
     for (const n of nodes) {
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > width) n.vx *= -1;
-      if (n.y < 0 || n.y > height) n.vy *= -1;
-
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
       if (mouse.x != null) {
-        const dx = n.x - mouse.x;
-        const dy = n.y - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 16000) {
-          n.vx += dx * 0.00002;
-          n.vy += dy * 0.00002;
-        }
+        const dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 16000) { n.vx += dx * 0.000015; n.vy += dy * 0.000015; }
       }
     }
-
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i];
-        const b = nodes[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
-          const alpha = (1 - dist / 130) * 0.35;
-          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y, dist = Math.hypot(dx, dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(34,211,238,${(1 - dist / 120) * 0.32})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       if (mouse.x != null) {
         const dist = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
-        if (dist < 180) {
-          ctx.strokeStyle = `rgba(74, 222, 128, ${(1 - dist / 180) * 0.45})`;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
+        if (dist < 160) {
+          ctx.strokeStyle = `rgba(74,222,128,${(1 - dist / 160) * 0.4})`;
+          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
     }
-
-    for (const n of nodes) {
-      ctx.fillStyle = "rgba(34, 211, 238, 0.85)";
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
+    for (const p of packets) {
+      const a = nodes[p.a % nodes.length], b = nodes[p.b % nodes.length];
+      if (!a || !b) continue;
+      p.t += 0.008; if (p.t > 1) { p.t = 0; p.a = (Math.random() * nodes.length) | 0; p.b = (Math.random() * nodes.length) | 0; }
+      const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+      ctx.fillStyle = "rgba(139,92,246,0.9)";
+      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
     }
-
+    for (const n of nodes) {
+      ctx.fillStyle = "rgba(34,211,238,0.85)";
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
     raf = requestAnimationFrame(step);
   }
+
+  function start() { if (running) return; running = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
 
   const hero = canvas.parentElement;
-  hero.addEventListener(
-    "pointermove",
-    (e) => {
-      const rect = hero.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    },
-    { passive: true }
-  );
-  hero.addEventListener("pointerleave", () => {
-    mouse.x = mouse.y = null;
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = null; });
+  window.addEventListener("resize", () => { resize(); });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) start(); else stop(); });
+  }, { threshold: 0.05 });
+  io.observe(hero);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop(); else if (hero.getBoundingClientRect().bottom > 0) start();
   });
 
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(raf);
-    resize();
-    raf = requestAnimationFrame(step);
-  });
-
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(() => {
-      resize();
-      raf = requestAnimationFrame(step);
-    });
-  } else {
-    setTimeout(() => {
-      resize();
-      raf = requestAnimationFrame(step);
-    }, 50);
-  }
+  resize();
+  start();
 })();

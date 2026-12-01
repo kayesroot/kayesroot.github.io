@@ -5,20 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>404 — Not found | Shakhawath Hussain Kayes</title>
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/css/styles.css" />
     <style>
-      .err {
-        min-height: 80vh;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        padding: 2rem;
-      }
-      .err code {
-        font-family: var(--font-mono);
-        color: var(--cyan);
-      }
+      .err { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
     </style>
   </head>
   <body>
@@ -26,11 +16,9 @@
       <div class="glass" style="padding: 2rem; max-width: 28rem">
         <p class="mono-label">$ cd /unknown</p>
         <h1 style="margin: 0.4rem 0">404</h1>
-        <p style="color: var(--muted)">This path doesn’t exist on this node.</p>
-        <p><code>error: route not found</code></p>
-        <p style="margin-top: 1.25rem">
-          <a class="btn btn-primary" href="/">Return home</a>
-        </p>
+        <p class="muted">This path doesn’t exist on this node.</p>
+        <p><code style="font-family: var(--font-mono); color: var(--cyan)">error: route not found</code></p>
+        <p style="margin-top: 1.25rem"><a class="btn btn-primary" href="/">Return home</a></p>
       </div>
     </main>
   </body>

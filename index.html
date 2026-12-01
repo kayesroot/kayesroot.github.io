@@ -6,7 +6,7 @@
     <title>Shakhawath Hussain Kayes — Full Stack Software Engineer</title>
     <meta
       name="description"
-      content="Full Stack Software Engineer in Sylhet building fintech, ecommerce, and real-time WebRTC platforms with Next.js, React, Node.js, and TypeScript. Open to remote roles."
+      content="Full Stack Software Engineer in Sylhet building fintech, ecommerce and real-time WebRTC platforms with Next.js, React, Node.js and TypeScript. Open to remote roles."
     />
     <meta name="theme-color" content="#05070D" />
     <link rel="canonical" href="https://kayesroot.github.io/" />
@@ -17,17 +17,21 @@
     <meta property="og:title" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
     <meta
       property="og:description"
-      content="Full Stack Software Engineer building fintech, ecommerce, and real-time WebRTC platforms. Open to remote roles."
+      content="Full Stack Software Engineer building fintech, ecommerce and real-time WebRTC platforms. Open to remote roles."
     />
-    <meta property="og:image" content="https://kayesroot.github.io/assets/img/og.svg" />
+    <meta property="og:image" content="https://kayesroot.github.io/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
     <meta
       name="twitter:description"
-      content="Full Stack Software Engineer building fintech, ecommerce, and real-time WebRTC platforms. Open to remote roles."
+      content="Full Stack Software Engineer building fintech, ecommerce and real-time WebRTC platforms. Open to remote roles."
     />
-    <meta name="twitter:image" content="https://kayesroot.github.io/assets/img/og.svg" />
+    <meta name="twitter:image" content="https://kayesroot.github.io/assets/img/og.png" />
+    <meta name="twitter:image:alt" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
 
     <link rel="stylesheet" href="css/styles.css" />
 
@@ -48,22 +52,21 @@
           "https://github.com/K4Y35",
           "https://www.linkedin.com/in/shakhawath-hussain-kayes/"
         ],
-        "knowsAbout": [
-          "Next.js",
-          "React",
-          "TypeScript",
-          "Node.js",
-          "WebRTC",
-          "Socket.IO"
-        ]
+        "knowsAbout": ["Next.js", "React", "TypeScript", "Node.js", "WebRTC", "Socket.IO"]
       }
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <div id="boot" class="boot" hidden>
+      <pre class="boot-log" id="boot-log" aria-hidden="true"></pre>
+      <p class="boot-hint">Press any key or click to skip</p>
+    </div>
+
     <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
-    <canvas class="matrix-canvas" id="matrix-canvas" aria-hidden="true"></canvas>
+    <canvas id="matrix-canvas" class="matrix-canvas" aria-hidden="true"></canvas>
 
     <header class="nav">
       <div class="container nav-inner">
@@ -78,15 +81,9 @@
           </ul>
         </nav>
         <div class="nav-actions">
-          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-            ◐
-          </button>
-          <button class="icon-btn" id="cmd-open" type="button" aria-label="Open command palette" title="Command palette (⌘K)">
-            ⌘K
-          </button>
-          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-            ☰
-          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+          <button type="button" class="icon-btn" id="cmd-open" aria-label="Open command palette" title="Command palette">⌘K</button>
+          <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">☰</button>
         </div>
       </div>
       <div class="mobile-nav" id="mobile-nav" hidden>
@@ -95,217 +92,381 @@
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
+        <a href="#terminal">Terminal</a>
         <a href="#contact">Contact</a>
       </div>
     </header>
 
     <main id="main">
+      <!-- HERO -->
       <section class="hero" id="top" aria-label="Introduction">
         <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-scanlines" aria-hidden="true"></div>
         <div class="container hero-grid">
-          <div>
+          <div class="hero-copy">
             <p class="mono-label">// hero · mission control</p>
             <div class="terminal-box" aria-live="polite">
-              <p class="term-line" id="term-line-1"></p>
-              <p class="term-line" id="term-line-2"></p>
-              <p class="term-line" id="term-line-3"></p>
+              <p class="term-line" id="term-line-1"><span class="prompt">$</span> <span class="cmd">whoami</span> <span class="out">Shakhawath Hussain Kayes</span></p>
+              <p class="term-line" id="term-line-2"><span class="prompt">$</span> <span class="cmd">role</span> <span class="out">Full Stack Software Engineer</span></p>
+              <p class="term-line" id="term-line-3"><span class="prompt">$</span> <span class="cmd">building</span> <span class="out">fintech, ecommerce and real-time platforms</span></p>
             </div>
-            <h1 class="sr-only">Shakhawath Hussain Kayes — Full Stack Software Engineer</h1>
-            <p class="hero-sub">
-              Remote-ready full stack engineer. Clear stack. Real products. Real-time systems.
-            </p>
+            <h1 class="hero-title decode-target">Shakhawath Hussain Kayes</h1>
+            <p class="hero-sub">I build fintech, ecommerce and real-time WebRTC platforms, end to end.</p>
+            <ul class="proof-strip" aria-label="Highlights">
+              <li>3+ years</li>
+              <li>fintech</li>
+              <li>ecommerce</li>
+              <li>real-time</li>
+            </ul>
             <div class="btn-row">
               <a class="btn btn-primary magnetic" href="#projects">View projects</a>
-              <a class="btn btn-ghost magnetic" id="download-cv" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download>
-                Download CV
-              </a>
+              <a class="btn btn-ghost magnetic" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download aria-label="Download CV PDF">Download CV</a>
               <a class="btn btn-ghost magnetic" href="#contact">Contact me</a>
             </div>
+            <div class="hero-links">
+              <a href="mailto:kayes.root@gmail.com" aria-label="Email Kayes">Email</a>
+              <a href="https://www.linkedin.com/in/shakhawath-hussain-kayes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
+              <a href="https://github.com/K4Y35" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a>
+            </div>
           </div>
-          <div class="avatar-wrap reveal" aria-hidden="true">
+          <div class="avatar-wrap" aria-hidden="true">
             <div class="core-node">
               <div class="core-orbit core-orbit-a"></div>
               <div class="core-orbit core-orbit-b"></div>
-              <div class="core-orbit core-orbit-c"></div>
-              <span class="core-sat s1"></span>
-              <span class="core-sat s2"></span>
-              <span class="core-sat s3"></span>
-              <span class="core-sat s4"></span>
               <div class="core-panel">
                 <div class="core-scan"></div>
-                <svg class="core-mesh" viewBox="0 0 200 200" role="img" aria-label="Realtime mesh node">
-                  <defs>
-                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35" />
-                      <stop offset="70%" stop-color="#22D3EE" stop-opacity="0.05" />
-                      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
-                    </radialGradient>
-                    <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#22D3EE" />
-                      <stop offset="100%" stop-color="#8B5CF6" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="100" cy="100" r="78" fill="url(#coreGlow)" />
-                  <!-- mesh links -->
-                  <g class="mesh-links" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+                <svg class="core-mesh" viewBox="0 0 200 200" role="img" aria-label="Realtime mesh">
+                  <g stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.5" fill="none">
                     <path d="M100 42 L148 70 L148 130 L100 158 L52 130 L52 70 Z" />
-                    <path d="M100 42 L100 100 L148 70" />
-                    <path d="M100 100 L148 130" />
-                    <path d="M100 100 L52 130" />
-                    <path d="M100 100 L52 70" />
-                    <path d="M100 100 L100 158" />
-                    <path d="M52 70 L148 130" stroke-opacity="0.35" />
-                    <path d="M148 70 L52 130" stroke-opacity="0.35" />
+                    <path d="M100 42 L100 100" /><path d="M148 70 L100 100" /><path d="M148 130 L100 100" />
+                    <path d="M100 158 L100 100" /><path d="M52 130 L100 100" /><path d="M52 70 L100 100" />
                   </g>
-                  <g class="mesh-nodes" fill="#22D3EE">
-                    <circle class="pulse-n" cx="100" cy="42" r="3.5" />
-                    <circle class="pulse-n d1" cx="148" cy="70" r="3" />
-                    <circle class="pulse-n d2" cx="148" cy="130" r="3" />
-                    <circle class="pulse-n d3" cx="100" cy="158" r="3.5" />
-                    <circle class="pulse-n d4" cx="52" cy="130" r="3" />
-                    <circle class="pulse-n d5" cx="52" cy="70" r="3" />
-                    <circle cx="100" cy="100" r="5" fill="#4ADE80" />
-                  </g>
-                  <!-- packets traveling along paths -->
-                  <circle class="pkt p1" r="2.2" fill="#4ADE80">
-                    <animateMotion dur="3.2s" repeatCount="indefinite" path="M100 42 L148 70 L148 130 L100 158 L52 130 L52 70 Z" />
-                  </circle>
-                  <circle class="pkt p2" r="2" fill="#8B5CF6">
-                    <animateMotion dur="4s" repeatCount="indefinite" path="M52 70 L100 100 L148 130" />
-                  </circle>
+                  <circle cx="100" cy="100" r="5" fill="#4ADE80" />
+                  <circle cx="100" cy="42" r="3.5" fill="#22D3EE" /><circle cx="148" cy="70" r="3" fill="#22D3EE" />
+                  <circle cx="148" cy="130" r="3" fill="#22D3EE" /><circle cx="100" cy="158" r="3.5" fill="#22D3EE" />
+                  <circle cx="52" cy="130" r="3" fill="#22D3EE" /><circle cx="52" cy="70" r="3" fill="#22D3EE" />
                 </svg>
                 <div class="core-chip">
-                  <span class="chip-edge"></span>
-                  <code class="chip-tag">core</code>
-                  <strong class="chip-id" aria-hidden="true">&lt;/&gt;</strong>
+                  <code>&lt;/&gt;</code>
                   <span class="chip-status"><i></i> ONLINE</span>
                 </div>
-                <div class="core-meta">
-                  <span>NODE · WEBRTC</span>
-                  <span>MESH · LIVE</span>
-                </div>
+                <div class="core-meta"><span>NODE · WEBRTC</span><span>MESH · LIVE</span></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- 01 ABOUT -->
       <section id="about">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">$ whoami</p>
-            <h2>About</h2>
-          </div>
+          <header class="section-head">
+            <p class="mono-label">01. about</p>
+            <h2 class="decode-target">About</h2>
+          </header>
           <article class="glass about-card reveal">
-            <p id="about-text"></p>
+            <p>
+              Full Stack Software Engineer with 3+ years of experience building production fintech, ecommerce, POS and real-time
+              communication platforms. Strong in React, Next.js, Node.js and SQL/NoSQL databases, with hands-on WebRTC and Socket.IO
+              experience. Takes features end to end, from requirement analysis and API design to deployment and maintenance.
+            </p>
           </article>
         </div>
       </section>
 
+      <!-- 02 SKILLS -->
       <section id="skills">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">01. skills</p>
-            <h2>Technical skills</h2>
-            <p>Grouped from the CV. Hover or tap a chip to highlight.</p>
+          <header class="section-head">
+            <p class="mono-label">02. skills</p>
+            <h2 class="decode-target">Technical skills</h2>
+            <p>Filterable dependency graph — from the CV only.</p>
+          </header>
+          <div class="skills-toolbar" role="toolbar" aria-label="Filter skills by category">
+            <button type="button" class="skill-filter is-active" data-filter="all" aria-pressed="true">all</button>
+            <button type="button" class="skill-filter" data-filter="Frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="skill-filter" data-filter="Backend" aria-pressed="false">Backend</button>
+            <button type="button" class="skill-filter" data-filter="Real-time" aria-pressed="false">Real-time</button>
+            <button type="button" class="skill-filter" data-filter="Databases" aria-pressed="false">Databases</button>
+            <button type="button" class="skill-filter" data-filter="Tools" aria-pressed="false">Tools</button>
           </div>
-          <div class="skills-grid" id="skills-grid"></div>
+          <div class="skills-panel glass reveal" id="skills-panel">
+            <pre class="pkg-head" aria-hidden="true">// package.json — dependencies</pre>
+            <div class="skill-group" data-category="Frontend">
+              <h3>Frontend</h3>
+              <ul class="dep-list">
+                <li tabindex="0"><span class="dep-name">"react"</span><span class="dep-meta">React.js</span></li>
+                <li tabindex="0"><span class="dep-name">"next"</span><span class="dep-meta">Next.js</span></li>
+                <li tabindex="0"><span class="dep-name">"typescript"</span><span class="dep-meta">TypeScript</span></li>
+                <li tabindex="0"><span class="dep-name">"javascript"</span><span class="dep-meta">JavaScript (ES6+)</span></li>
+                <li tabindex="0"><span class="dep-name">"html"</span><span class="dep-meta">HTML5</span></li>
+                <li tabindex="0"><span class="dep-name">"css"</span><span class="dep-meta">CSS3</span></li>
+                <li tabindex="0"><span class="dep-name">"tailwindcss"</span><span class="dep-meta">Tailwind CSS</span></li>
+                <li tabindex="0"><span class="dep-name">"framer-motion"</span><span class="dep-meta">Framer Motion</span></li>
+              </ul>
+            </div>
+            <div class="skill-group" data-category="Backend">
+              <h3>Backend</h3>
+              <ul class="dep-list">
+                <li tabindex="0"><span class="dep-name">"node"</span><span class="dep-meta">Node.js</span></li>
+                <li tabindex="0"><span class="dep-name">"express"</span><span class="dep-meta">Express.js</span></li>
+                <li tabindex="0"><span class="dep-name">"rest"</span><span class="dep-meta">REST APIs</span></li>
+                <li tabindex="0"><span class="dep-name">"auth"</span><span class="dep-meta">Authentication &amp; Authorization</span></li>
+              </ul>
+            </div>
+            <div class="skill-group" data-category="Real-time">
+              <h3>Real-time</h3>
+              <ul class="dep-list">
+                <li tabindex="0"><span class="dep-name">"webrtc"</span><span class="dep-meta">WebRTC</span></li>
+                <li tabindex="0"><span class="dep-name">"socket.io"</span><span class="dep-meta">Socket.IO</span></li>
+                <li tabindex="0"><span class="dep-name">"websockets"</span><span class="dep-meta">WebSockets</span></li>
+              </ul>
+            </div>
+            <div class="skill-group" data-category="Databases">
+              <h3>Databases</h3>
+              <ul class="dep-list">
+                <li tabindex="0"><span class="dep-name">"mysql"</span><span class="dep-meta">MySQL</span></li>
+                <li tabindex="0"><span class="dep-name">"postgres"</span><span class="dep-meta">PostgreSQL</span></li>
+                <li tabindex="0"><span class="dep-name">"mongodb"</span><span class="dep-meta">MongoDB</span></li>
+                <li tabindex="0"><span class="dep-name">"schema"</span><span class="dep-meta">Database Design</span></li>
+                <li tabindex="0"><span class="dep-name">"query"</span><span class="dep-meta">Query Optimization</span></li>
+              </ul>
+            </div>
+            <div class="skill-group" data-category="Tools">
+              <h3>Tools</h3>
+              <ul class="dep-list">
+                <li tabindex="0"><span class="dep-name">"git"</span><span class="dep-meta">Git</span></li>
+                <li tabindex="0"><span class="dep-name">"github"</span><span class="dep-meta">GitHub</span></li>
+                <li tabindex="0"><span class="dep-name">"nginx"</span><span class="dep-meta">Nginx</span></li>
+                <li tabindex="0"><span class="dep-name">"vps"</span><span class="dep-meta">VPS and Cloud Deployment</span></li>
+                <li tabindex="0"><span class="dep-name">"sql"</span><span class="dep-meta">SQL</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- 03 EXPERIENCE -->
       <section id="experience">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">02. experience</p>
-            <h2>Experience</h2>
-          </div>
-          <div class="timeline" id="timeline">
-            <div class="timeline-track" aria-hidden="true"></div>
-            <div id="experience-list"></div>
+          <header class="section-head">
+            <p class="mono-label">03. experience</p>
+            <h2 class="decode-target">Experience</h2>
+            <p>git log — production work from the CV.</p>
+          </header>
+          <div class="git-log" id="git-log">
+            <div class="git-track" aria-hidden="true"></div>
+            <article class="commit glass reveal" data-hash="a3f91c2">
+              <div class="commit-meta">
+                <span class="commit-hash">commit a3f91c2</span>
+                <span class="commit-date">2025 – 2026</span>
+              </div>
+              <h3>Software Engineer — R-Link <span class="muted">(United States · Remote)</span></h3>
+              <ul>
+                <li>Built a real-time video meeting platform comparable to Google Meet using WebRTC and Socket.IO.</li>
+                <li>Developed video communication features and optimized real-time systems to support multiple concurrent users.</li>
+              </ul>
+            </article>
+            <article class="commit glass reveal" data-hash="7e2b0d4">
+              <div class="commit-meta">
+                <span class="commit-hash">commit 7e2b0d4</span>
+                <span class="commit-date">2023 – 2025</span>
+              </div>
+              <h3>Software Engineer — Global Commercial Business <span class="muted">(Morocco · Remote)</span></h3>
+              <ul>
+                <li>Developed fintech and digital banking solutions covering money transfers, payments and digital services.</li>
+                <li>Built web and mobile application features, including admin and agency management systems.</li>
+                <li>Implemented secure authentication, third-party API integrations and scalable backend services.</li>
+              </ul>
+            </article>
+            <article class="commit glass reveal" data-hash="c91e8a1">
+              <div class="commit-meta">
+                <span class="commit-hash">commit c91e8a1</span>
+                <span class="commit-date">2023 – Present</span>
+              </div>
+              <h3>Freelance Full Stack Developer <span class="muted">(Remote)</span></h3>
+              <ul>
+                <li>Built ecommerce and POS products for clients (Recci BD, MOVR, Hasan Trade) with admin dashboards, inventory and order workflows.</li>
+                <li>Owned full-stack delivery from UI to APIs and database design on remote engagements.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
+      <!-- 04 PROJECTS -->
       <section id="projects">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">03. projects</p>
-            <h2>Projects</h2>
-            <p>Client work described at a public level. Stock images are decorative placeholders.</p>
+          <header class="section-head">
+            <p class="mono-label">04. projects</p>
+            <h2 class="decode-target">Projects</h2>
+            <p>Public-level descriptions only. Architecture visuals are generated diagrams, not client screenshots.</p>
+          </header>
+          <div class="projects-grid">
+            <article class="project-card glass reveal tilt" data-project="recci">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 320 180" class="arch-svg">
+                  <rect x="20" y="30" width="80" height="40" rx="6" fill="none" stroke="#22D3EE" />
+                  <text x="60" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Storefront</text>
+                  <rect x="120" y="70" width="80" height="40" rx="6" fill="none" stroke="#8B5CF6" />
+                  <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">API</text>
+                  <rect x="220" y="30" width="80" height="40" rx="6" fill="none" stroke="#22D3EE" />
+                  <text x="260" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Admin</text>
+                  <rect x="120" y="130" width="80" height="30" rx="6" fill="none" stroke="#4ADE80" />
+                  <text x="160" y="150" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">DB / Inventory</text>
+                  <path d="M100 50 H120 M200 90 H220 M160 110 V130" stroke="#22D3EE" stroke-opacity="0.5" fill="none" />
+                </svg>
+              </div>
+              <div class="project-body">
+                <span class="badge">shipped</span>
+                <p class="sub">Ecommerce platform</p>
+                <h3>Recci BD</h3>
+                <p>Ecommerce platform with inventory and order management, plus an admin dashboard for products, stock, categories and orders.</p>
+                <ul class="stack-tags"><li>Next.js</li><li>React</li><li>Node.js</li><li>APIs</li></ul>
+                <button type="button" class="btn btn-ghost case-btn" data-case="recci">Case study</button>
+                <!-- [PLACEHOLDER: real demo link / screenshot / metric] -->
+              </div>
+            </article>
+
+            <article class="project-card glass reveal tilt" data-project="movr">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 320 180" class="arch-svg">
+                  <rect x="30" y="40" width="100" height="100" rx="8" fill="none" stroke="#22D3EE" />
+                  <text x="80" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Storefront</text>
+                  <rect x="190" y="40" width="100" height="100" rx="8" fill="none" stroke="#8B5CF6" />
+                  <text x="240" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Admin</text>
+                  <path d="M130 90 H190" stroke="#22D3EE" stroke-opacity="0.5" />
+                </svg>
+              </div>
+              <div class="project-body">
+                <span class="badge">shipped</span>
+                <p class="sub">Gadget ecommerce</p>
+                <h3>MOVR</h3>
+                <p>Gadget ecommerce with customer storefront, admin panel, product management and order workflows — responsive for desktop and mobile.</p>
+                <ul class="stack-tags"><li>React</li><li>Node.js</li><li>Responsive UI</li></ul>
+                <button type="button" class="btn btn-ghost case-btn" data-case="movr">Case study</button>
+              </div>
+            </article>
+
+            <article class="project-card glass reveal tilt" data-project="hasan">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 320 180" class="arch-svg">
+                  <rect x="40" y="50" width="110" height="70" rx="8" fill="none" stroke="#22D3EE" />
+                  <text x="95" y="90" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">POS Terminal</text>
+                  <rect x="180" y="40" width="100" height="40" rx="6" fill="none" stroke="#8B5CF6" />
+                  <text x="230" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Inventory</text>
+                  <rect x="180" y="100" width="100" height="40" rx="6" fill="none" stroke="#4ADE80" />
+                  <text x="230" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Transactions</text>
+                  <path d="M150 85 H180 M150 95 H180" stroke="#22D3EE" stroke-opacity="0.45" />
+                </svg>
+              </div>
+              <div class="project-body">
+                <span class="badge">shipped</span>
+                <p class="sub">Point of Sale (POS)</p>
+                <h3>Hasan Trade</h3>
+                <p>Web-based POS for retail: sales processing, inventory tracking, product management, transactions and admin workflows.</p>
+                <ul class="stack-tags"><li>Full Stack</li><li>Admin UI</li><li>Inventory</li></ul>
+                <button type="button" class="btn btn-ghost case-btn" data-case="hasan">Case study</button>
+              </div>
+            </article>
+
+            <article class="project-card glass reveal tilt coming" data-project="sfu">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 320 180" class="arch-svg">
+                  <circle cx="160" cy="90" r="22" fill="none" stroke="#4ADE80" />
+                  <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">SFU</text>
+                  <circle cx="60" cy="50" r="14" fill="none" stroke="#22D3EE" /><circle cx="260" cy="50" r="14" fill="none" stroke="#22D3EE" />
+                  <circle cx="60" cy="130" r="14" fill="none" stroke="#22D3EE" /><circle cx="260" cy="130" r="14" fill="none" stroke="#22D3EE" />
+                  <path d="M74 55 L140 80 M246 55 L180 80 M74 125 L140 100 M246 125 L180 100" stroke="#22D3EE" stroke-opacity="0.45" />
+                </svg>
+              </div>
+              <div class="project-body">
+                <span class="badge soon">coming soon</span>
+                <p class="sub">SFU / WebRTC</p>
+                <h3>Scalable video meeting platform</h3>
+                <p>In progress: scalable multi-party video meetings focused on SFU architecture and real-time media paths.</p>
+                <ul class="stack-tags"><li>WebRTC</li><li>Socket.IO</li><li>SFU</li></ul>
+                <!-- [PLACEHOLDER: real demo link / screenshot / metric] -->
+              </div>
+            </article>
+
+            <article class="project-card glass reveal tilt coming" data-project="ledger">
+              <div class="project-visual" aria-hidden="true">
+                <svg viewBox="0 0 320 180" class="arch-svg">
+                  <rect x="40" y="60" width="90" height="50" rx="6" fill="none" stroke="#22D3EE" />
+                  <text x="85" y="90" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Wallet API</text>
+                  <rect x="190" y="40" width="90" height="40" rx="6" fill="none" stroke="#8B5CF6" />
+                  <text x="235" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Ledger</text>
+                  <rect x="190" y="100" width="90" height="40" rx="6" fill="none" stroke="#4ADE80" />
+                  <text x="235" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Balances</text>
+                  <path d="M130 85 H190 M235 80 V100" stroke="#22D3EE" stroke-opacity="0.45" />
+                </svg>
+              </div>
+              <div class="project-body">
+                <span class="badge soon">coming soon</span>
+                <p class="sub">Double-entry ledger</p>
+                <h3>Fintech wallet ledger</h3>
+                <p>In progress: fintech wallet with a double-entry ledger for transfers, balances and audit-friendly money movement.</p>
+                <ul class="stack-tags"><li>Node.js</li><li>PostgreSQL</li><li>APIs</li></ul>
+                <!-- [PLACEHOLDER: real demo link / screenshot / metric] -->
+              </div>
+            </article>
           </div>
-          <div class="projects-grid" id="projects-grid"></div>
         </div>
       </section>
 
+      <!-- 05 EDUCATION -->
       <section id="education">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">04. education</p>
-            <h2>Education</h2>
-          </div>
-          <article class="glass edu-card reveal" id="education-card"></article>
+          <header class="section-head">
+            <p class="mono-label">05. education</p>
+            <h2 class="decode-target">Education</h2>
+          </header>
+          <article class="glass edu-card reveal">
+            <h3>BSc in Computer Science and Engineering</h3>
+            <p class="muted">Leading University · Sylhet, Bangladesh</p>
+            <p class="mono-label">2022 – 2025</p>
+          </article>
         </div>
       </section>
 
+      <!-- LOCAL TERMINAL (not a data-collecting chat) -->
       <section id="terminal">
         <div class="container">
-          <div class="section-head reveal">
-            <p class="mono-label">05. chat</p>
-            <h2>Chat with kayes.ai</h2>
-            <p>
-              Ask about skills, projects, or experience — or leave a message and I’ll reply here.
-            </p>
-          </div>
-          <div class="glass chat-shell reveal">
-            <div class="chat-top">
-              <span class="chat-dot" aria-hidden="true"></span>
-              <div>
-                <strong>kayes.ai</strong>
-                <span class="chat-sub">local portfolio agent</span>
-              </div>
-            </div>
-            <div class="chat-log" id="term-log" aria-live="polite"></div>
-            <div class="chat-hints" id="chat-hints">
-              <button type="button" data-hint="help">help</button>
-              <button type="button" data-hint="skills">skills</button>
-              <button type="button" data-hint="projects">projects</button>
-              <button type="button" data-hint="Hi Kayes — saw your portfolio, interested in chatting.">message Kayes</button>
-            </div>
-            <form class="chat-form" id="term-form" autocomplete="on">
-              <div class="chat-fields">
-                <label class="sr-only" for="chat-name">Your name</label>
-                <input id="chat-name" name="name" type="text" placeholder="Your name" required maxlength="80" />
-                <label class="sr-only" for="chat-contact">Email or phone</label>
-                <input id="chat-contact" name="contact" type="text" placeholder="Email or phone" required maxlength="120" />
-              </div>
-              <div class="chat-compose">
-                <label class="sr-only" for="term-input">Message</label>
-                <input
-                  id="term-input"
-                  name="cmd"
-                  spellcheck="true"
-                  placeholder="Ask something or type a message…"
-                  required
-                />
-                <button class="btn btn-primary" type="submit" id="chat-send">Send</button>
-              </div>
+          <header class="section-head">
+            <p class="mono-label">// shell</p>
+            <h2 class="decode-target">Interactive terminal</h2>
+            <p>Local demo — nothing is sent anywhere. Try <code>help</code>, <code>skills</code>, <code>projects</code>, <code>experience</code>, <code>contact</code>, <code>clear</code>.</p>
+          </header>
+          <div class="glass mini-term reveal">
+            <div class="term-note">local demo · offline · no network</div>
+            <div class="log" id="term-log" aria-live="polite"></div>
+            <form class="line" id="term-form" autocomplete="off">
+              <label for="term-input" class="prompt">&gt;</label>
+              <input id="term-input" name="cmd" spellcheck="false" placeholder="type a command…" aria-label="Terminal command" />
             </form>
           </div>
         </div>
       </section>
 
+      <!-- 06 CONTACT -->
       <section id="contact">
         <div class="container">
-          <div class="section-head reveal">
+          <header class="section-head">
             <p class="mono-label">06. contact</p>
-            <h2>Let’s build something</h2>
-            <p>Remote full-stack and real-time (WebRTC) roles. No forms — just reach out.</p>
-          </div>
+            <h2 class="decode-target">Let’s build something</h2>
+            <p>Remote full-stack and real-time (WebRTC) roles.</p>
+          </header>
           <article class="glass contact-card reveal">
-            <p id="contact-availability"></p>
-            <div class="contact-actions" id="contact-actions"></div>
-            <p class="contact-note">Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette.</p>
+            <p>Available for remote work · Sylhet, Bangladesh</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary magnetic" href="mailto:kayes.root@gmail.com" aria-label="Email Kayes">Email me</a>
+              <button class="btn btn-ghost magnetic" type="button" id="copy-email" aria-label="Copy email address">Copy email</button>
+              <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/shakhawath-hussain-kayes/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">LinkedIn</a>
+              <a class="btn btn-ghost magnetic" href="https://github.com/K4Y35" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">GitHub</a>
+              <a class="btn btn-ghost magnetic" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download aria-label="Download CV PDF">Download CV</a>
+            </div>
+            <p class="contact-note">Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette (or the ⌘K button).</p>
           </article>
         </div>
       </section>
@@ -313,14 +474,14 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <span>© <span id="year"></span> Shakhawath Hussain Kayes</span>
-        <span class="mono">built with plain HTML · CSS · JS · hosted on GitHub Pages</span>
+        <span>© <span id="year">2026</span> Shakhawath Hussain Kayes</span>
+        <span class="mono">built with HTML · CSS · JS · GitHub Pages</span>
       </div>
     </footer>
 
     <aside class="status-widget" aria-live="polite">
-      <div class="row"><span class="dot">●</span><span id="status-avail">available for remote work</span></div>
-      <div class="row" id="status-time">Sylhet · --:--</div>
+      <div class="row"><span class="dot" aria-hidden="true">●</span><span>Available for remote work</span></div>
+      <div class="row" id="status-time">Sylhet · … · UTC+6</div>
     </aside>
 
     <div class="palette-overlay" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
@@ -330,10 +491,32 @@
       </div>
     </div>
 
+    <div class="case-overlay" id="case-overlay" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+      <div class="case-panel glass">
+        <button type="button" class="icon-btn case-close" id="case-close" aria-label="Close case study">✕</button>
+        <p class="mono-label" id="case-sub"></p>
+        <h3 id="case-title"></h3>
+        <dl class="case-dl">
+          <div><dt>Problem</dt><dd id="case-problem"></dd></div>
+          <div><dt>Role</dt><dd id="case-role"></dd></div>
+          <div><dt>Stack</dt><dd id="case-stack"></dd></div>
+          <div><dt>Outcome</dt><dd id="case-outcome"></dd></div>
+        </dl>
+        <div id="case-diagram" class="case-diagram" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="js/content.js?v=5" defer></script>
-    <script src="js/particles.js?v=5" defer></script>
-    <script src="js/main.js?v=5" defer></script>
+    <noscript>
+      <style>
+        .boot, .hero-canvas, .cursor-dot, .cursor-ring, .matrix-canvas { display: none !important; }
+        .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+
+    <script src="js/content.js" defer></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/main.js" defer></script>
   </body>
 </html>

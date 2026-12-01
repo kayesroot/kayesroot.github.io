@@ -1,682 +1,407 @@
 (function () {
   const S = window.SITE;
-  if (!S) return;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouch = window.matchMedia("(pointer: coarse)").matches;
-
-  /* ---------- render content ---------- */
-  $("#about-text").textContent = S.about;
-  $("#status-avail").textContent = S.person.availability;
-  $("#year").textContent = String(new Date().getFullYear());
-  $("#download-cv").setAttribute("href", S.person.cvPath);
-
-  const skillsGrid = $("#skills-grid");
-  Object.entries(S.skills).forEach(([group, items], i) => {
-    const card = document.createElement("article");
-    card.className = "glass skill-group reveal";
-    card.style.transitionDelay = `${i * 60}ms`;
-    card.innerHTML = `<h3>// ${group}</h3>`;
-    const wrap = document.createElement("div");
-    wrap.className = "chip-wrap";
-    items.forEach((skill) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.textContent = skill;
-      wrap.appendChild(chip);
-    });
-    card.appendChild(wrap);
-    skillsGrid.appendChild(card);
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const pref = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  root.setAttribute("data-theme", pref);
+  $("#theme-toggle")?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    toast("theme → " + next);
   });
 
-  const expList = $("#experience-list");
-  S.experience.forEach((job, i) => {
-    const card = document.createElement("article");
-    card.className = "glass exp-card reveal";
-    card.style.transitionDelay = `${i * 80}ms`;
-    card.innerHTML = `
-      <h3>${escapeHtml(job.title)} — ${escapeHtml(job.company)}</h3>
-      <div class="exp-meta">
-        <span>${escapeHtml(job.dates)}</span>
-        <span>${escapeHtml(job.location)}</span>
-        <span>${escapeHtml(job.type)}</span>
-      </div>
-      <ul>${job.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-    `;
-    expList.appendChild(card);
-  });
-
-  const projectsGrid = $("#projects-grid");
-  S.projects.forEach((p, i) => {
-    const card = document.createElement("article");
-    card.className = "glass project-card reveal";
-    card.style.transitionDelay = `${i * 70}ms`;
-    const badge =
-      p.status === "coming-soon"
-        ? `<span class="badge soon">coming soon</span>`
-        : `<span class="badge">shipped</span>`;
-    const demo =
-      p.links.demo
-        ? `<a href="${p.links.demo}" target="_blank" rel="noopener noreferrer">Demo</a>`
-        : `<span class="placeholder-note">Demo [PLACEHOLDER]</span>`;
-    const repo =
-      p.links.repo
-        ? `<a href="${p.links.repo}" target="_blank" rel="noopener noreferrer">Repo</a>`
-        : "";
-    card.innerHTML = `
-      <div class="project-media">
-        <img src="${p.image}" alt="" loading="lazy" width="800" height="500" />
-        ${badge}
-      </div>
-      <div class="project-body">
-        <div class="sub">${escapeHtml(p.subtitle)}</div>
-        <h3>${escapeHtml(p.title)}</h3>
-        <p>${escapeHtml(p.blurb)}</p>
-        <div class="chip-wrap">${p.stack.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}</div>
-        <div class="project-links">${demo}${repo}</div>
-      </div>
-    `;
-    projectsGrid.appendChild(card);
-  });
-
-  const edu = S.education;
-  $("#education-card").innerHTML = `
-    <h3 style="margin:0 0 .35rem">${escapeHtml(edu.degree)}</h3>
-    <p style="margin:0;color:var(--muted)">${escapeHtml(edu.school)} · ${escapeHtml(edu.location)}</p>
-    <p class="exp-meta" style="margin-top:.5rem">${escapeHtml(edu.dates)}</p>
-  `;
-
-  $("#contact-availability").textContent = `${S.person.availability} · ${S.person.location}`;
-  $("#contact-actions").innerHTML = `
-    <a class="btn btn-primary magnetic" href="mailto:${S.person.email}">Email me</a>
-    <button class="btn btn-ghost magnetic" type="button" id="copy-email">Copy email</button>
-    <a class="btn btn-ghost magnetic" href="#terminal">Chat</a>
-    <a class="btn btn-ghost magnetic" href="${S.person.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a class="btn btn-ghost magnetic" href="${S.person.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-  `;
-
-  /* ---------- typing hero ---------- */
-  const lines = [
-    { el: "#term-line-1", prompt: "$", cmd: "whoami", out: S.person.name, glitch: true },
-    { el: "#term-line-2", prompt: "$", cmd: "role", out: S.person.role },
-    { el: "#term-line-3", prompt: "$", cmd: "building", out: S.person.building },
-  ];
-
-  async function typeHero() {
-    for (const line of lines) {
-      const el = $(line.el);
-      el.innerHTML = `<span class="prompt">${line.prompt}</span> <span class="cmd">${line.cmd}</span> <span class="out"></span><span class="cursor-blink"></span>`;
-      const out = el.querySelector(".out");
-      const cursor = el.querySelector(".cursor-blink");
-      if (reduceMotion) {
-        out.textContent = line.out;
-        cursor.remove();
-        continue;
+  /* ---------- boot sequence ---------- */
+  const boot = $("#boot");
+  if (boot && !reduce && !sessionStorage.getItem("kayes_booted")) {
+    boot.hidden = false;
+    const lines = ["initializing node…", "connecting mesh…", "hydrating portfolio…", "ready."];
+    const log = $("#boot-log");
+    let i = 0;
+    const t = setInterval(() => {
+      if (!log) return;
+      log.textContent += (log.textContent ? "\n" : "") + "> " + lines[i++];
+      if (i >= lines.length) {
+        clearInterval(t);
+        setTimeout(finishBoot, 350);
       }
-      await typeText(out, line.out, line.glitch);
-      cursor.remove();
-      await wait(180);
+    }, 380);
+    const skip = () => { clearInterval(t); finishBoot(); };
+    window.addEventListener("keydown", skip, { once: true });
+    boot.addEventListener("click", skip, { once: true });
+    function finishBoot() {
+      boot.hidden = true;
+      sessionStorage.setItem("kayes_booted", "1");
+      startTyping();
     }
+  } else if (boot) {
+    boot.hidden = true;
+    startTyping();
+  } else startTyping();
+
+  /* ---------- hero typing / decode ---------- */
+  function startTyping() {
+    if (reduce) return;
+    const seq = [
+      { el: "#term-line-1 .out", text: S.person.name, glitch: true },
+      { el: "#term-line-2 .out", text: S.person.role },
+      { el: "#term-line-3 .out", text: S.person.building },
+    ];
+    (async () => {
+      for (const line of seq) {
+        const node = $(line.el);
+        if (!node) continue;
+        node.textContent = "";
+        const cursor = document.createElement("span");
+        cursor.className = "cursor-blink";
+        node.parentElement.appendChild(cursor);
+        await typeText(node, line.text, line.glitch);
+        cursor.remove();
+        await wait(120);
+      }
+    })();
   }
 
   async function typeText(node, text, glitch) {
     if (glitch) node.classList.add("glitch", "decoding");
-    let i = 0;
-    while (i <= text.length) {
+    const chars = "░▒▓█<>_/\\|01";
+    for (let i = 0; i <= text.length; i++) {
       if (glitch && i < text.length) {
-        const junk = scramble(text.slice(i, Math.min(text.length, i + 3)));
+        const junk = [...text.slice(i, i + 3)].map(() => chars[(Math.random() * chars.length) | 0]).join("");
         node.textContent = text.slice(0, i) + junk;
-      } else {
-        node.textContent = text.slice(0, i);
-      }
-      i++;
-      await wait(18 + Math.random() * 28);
+      } else node.textContent = text.slice(0, i);
+      await wait(16 + Math.random() * 24);
     }
     node.textContent = text;
     node.classList.remove("glitch", "decoding");
   }
+  function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
-  function scramble(s) {
-    const chars = "░▒▓█<>_/\\|01";
-    return [...s].map(() => chars[(Math.random() * chars.length) | 0]).join("");
+  function scrambleHeading(el) {
+    if (reduce || !el || el.dataset.decoded) return;
+    el.dataset.decoded = "1";
+    const text = el.textContent;
+    const chars = "01<>_/\\|";
+    let frame = 0;
+    const id = setInterval(() => {
+      el.textContent = [...text].map((c, i) => (i < frame ? text[i] : chars[(Math.random() * chars.length) | 0])).join("");
+      frame += 1;
+      if (frame > text.length) { el.textContent = text; clearInterval(id); }
+    }, 28);
   }
 
-  function wait(ms) {
-    return new Promise((r) => setTimeout(r, ms));
-  }
-
-  typeHero();
-
-  /* ---------- scroll reveals + timeline ---------- */
+  /* ---------- reveals + git line + heading decode ---------- */
   const reveals = $$(".reveal");
-  if (reduceMotion) {
-    reveals.forEach((el) => el.classList.add("in"));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
+  if (reduce) reveals.forEach((el) => el.classList.add("in"));
+  else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          const h = e.target.querySelector?.(".decode-target") || (e.target.classList.contains("decode-target") ? e.target : null);
+          if (h) scrambleHeading(h);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach((el) => io.observe(el));
+    $$(".section-head .decode-target").forEach((el) => {
+      const io2 = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { scrambleHeading(e.target); io2.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      io2.observe(el);
+    });
   }
 
-  const timeline = $("#timeline");
-  function updateTimeline() {
-    if (!timeline) return;
-    const rect = timeline.getBoundingClientRect();
-    const view = window.innerHeight * 0.65;
+  const git = $("#git-log");
+  function updateGit() {
+    if (!git) return;
+    const rect = git.getBoundingClientRect();
+    const view = innerHeight * 0.65;
     const total = rect.height;
     const progressed = Math.min(Math.max(view - rect.top, 0), total);
-    const pct = total ? (progressed / total) * 100 : 0;
-    timeline.style.setProperty("--timeline-progress", `${pct}%`);
+    git.style.setProperty("--git-progress", (total ? (progressed / total) * 100 : 0) + "%");
   }
-  window.addEventListener("scroll", updateTimeline, { passive: true });
-  updateTimeline();
+  addEventListener("scroll", updateGit, { passive: true });
+  updateGit();
 
-  /* ---------- theme ---------- */
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme) root.setAttribute("data-theme", savedTheme);
-  $("#theme-toggle").addEventListener("click", toggleTheme);
+  /* ---------- skills filter ---------- */
+  $$(".skill-filter").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".skill-filter").forEach((b) => { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+      const f = btn.dataset.filter;
+      $$(".skill-group").forEach((g) => {
+        g.hidden = !(f === "all" || g.dataset.category === f);
+      });
+    });
+  });
 
-  function toggleTheme() {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    toast(`theme → ${next}`);
+  /* ---------- project tilt + case study ---------- */
+  if (!reduce && !touch) {
+    $$(".tilt").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
   }
+
+  const caseOverlay = $("#case-overlay");
+  const caseMap = Object.fromEntries((S.projects || []).map((p) => [p.id, p]));
+  $$(".case-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = caseMap[btn.dataset.case];
+      if (!p || !caseOverlay) return;
+      $("#case-title").textContent = p.title;
+      $("#case-sub").textContent = p.subtitle;
+      $("#case-problem").textContent = p.problem;
+      $("#case-role").textContent = p.role;
+      $("#case-stack").textContent = p.stack.join(" · ");
+      $("#case-outcome").textContent = p.outcome;
+      const diagram = btn.closest(".project-card")?.querySelector(".project-visual")?.innerHTML || "";
+      $("#case-diagram").innerHTML = diagram;
+      caseOverlay.hidden = false;
+      caseOverlay.classList.add("open");
+      $("#case-close")?.focus();
+    });
+  });
+  function closeCase() {
+    caseOverlay?.classList.remove("open");
+    if (caseOverlay) caseOverlay.hidden = true;
+  }
+  $("#case-close")?.addEventListener("click", closeCase);
+  caseOverlay?.addEventListener("click", (e) => { if (e.target === caseOverlay) closeCase(); });
 
   /* ---------- mobile nav ---------- */
   const mobileNav = $("#mobile-nav");
   const menuBtn = $("#menu-toggle");
-  menuBtn.addEventListener("click", () => {
+  menuBtn?.addEventListener("click", () => {
     const open = mobileNav.classList.toggle("open");
     mobileNav.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
   });
-  $$("#mobile-nav a").forEach((a) =>
-    a.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      mobileNav.hidden = true;
-      menuBtn.setAttribute("aria-expanded", "false");
-    })
-  );
+  $$("#mobile-nav a").forEach((a) => a.addEventListener("click", () => {
+    mobileNav.classList.remove("open"); mobileNav.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+  }));
 
   /* ---------- copy email / toast ---------- */
-  $("#copy-email").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(S.person.email);
-      toast("email copied");
-    } catch {
-      toast(S.person.email);
-    }
+  $("#copy-email")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(S.person.email); toast("email copied"); }
+    catch { toast(S.person.email); }
   });
-
   function toast(msg) {
-    const el = $("#toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    const el = $("#toast"); if (!el) return;
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800);
   }
 
   /* ---------- status clock ---------- */
   function tickClock() {
+    const el = $("#status-time"); if (!el) return;
     try {
-      const fmt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: S.person.timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-      $("#status-time").textContent = `Sylhet · ${fmt.format(new Date())} · ${S.person.timezoneLabel}`;
-    } catch {
-      $("#status-time").textContent = `Sylhet · ${S.person.timezoneLabel}`;
-    }
+      const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: S.person.timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      el.textContent = `Sylhet · ${fmt.format(new Date())} · ${S.person.timezoneLabel}`;
+    } catch { el.textContent = `Sylhet · ${S.person.timezoneLabel}`; }
   }
-  tickClock();
-  setInterval(tickClock, 1000);
+  tickClock(); setInterval(tickClock, 1000);
 
-  /* ---------- magnetic buttons ---------- */
-  if (!reduceMotion && !isTouch) {
+  /* ---------- magnetic + cursor ---------- */
+  if (!reduce && !touch) {
     $$(".magnetic").forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {
         const r = btn.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        btn.style.transform = `translate(${x * 0.12}px, ${y * 0.18}px)`;
+        btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.12}px, ${(e.clientY - (r.top + r.height / 2)) * 0.18}px)`;
       });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
     });
-  }
-
-  /* ---------- custom cursor ---------- */
-  if (!reduceMotion && !isTouch) {
     document.body.classList.add("has-custom-cursor");
-    const dot = $(".cursor-dot");
-    const ring = $(".cursor-ring");
-    let mx = 0,
-      my = 0,
-      rx = 0,
-      ry = 0;
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-      },
-      { passive: true }
-    );
-    function loopCursor() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-      requestAnimationFrame(loopCursor);
-    }
-    loopCursor();
-    document.addEventListener("pointerover", (e) => {
-      if (e.target.closest("a, button, .chip")) ring.classList.add("hot");
-      else ring.classList.remove("hot");
-    });
+    const dot = $(".cursor-dot"), ring = $(".cursor-ring");
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; if (dot) dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; }, { passive: true });
+    (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; if (ring) ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    document.addEventListener("pointerover", (e) => { ring?.classList.toggle("hot", !!e.target.closest("a,button,.dep-list li")); });
   }
 
   /* ---------- command palette ---------- */
   const commands = [
-    { label: "Go → About", run: () => location.hash = "#about" },
-    { label: "Go → Skills", run: () => location.hash = "#skills" },
-    { label: "Go → Experience", run: () => location.hash = "#experience" },
-    { label: "Go → Projects", run: () => location.hash = "#projects" },
-    { label: "Go → Contact", run: () => location.hash = "#contact" },
-    { label: "Copy email", run: () => $("#copy-email").click() },
-    { label: "Open GitHub", run: () => window.open(S.person.github, "_blank", "noopener") },
-    { label: "Open LinkedIn", run: () => window.open(S.person.linkedin, "_blank", "noopener") },
-    { label: "Download CV", run: () => $("#download-cv").click() },
-    { label: "Toggle theme", run: toggleTheme },
+    { label: "Go → About", run: () => (location.hash = "#about") },
+    { label: "Go → Skills", run: () => (location.hash = "#skills") },
+    { label: "Go → Experience", run: () => (location.hash = "#experience") },
+    { label: "Go → Projects", run: () => (location.hash = "#projects") },
+    { label: "Go → Education", run: () => (location.hash = "#education") },
+    { label: "Go → Terminal", run: () => (location.hash = "#terminal") },
+    { label: "Go → Contact", run: () => (location.hash = "#contact") },
+    { label: "Copy email", run: () => $("#copy-email")?.click() },
+    { label: "Open GitHub", run: () => open(S.person.github, "_blank", "noopener") },
+    { label: "Open LinkedIn", run: () => open(S.person.linkedin, "_blank", "noopener") },
+    { label: "Download CV", run: () => { const a = document.createElement("a"); a.href = S.person.cvPath; a.download = ""; a.click(); } },
+    { label: "Toggle theme", run: () => $("#theme-toggle")?.click() },
     { label: "Toggle matrix rain", run: toggleMatrix },
   ];
-
   const palette = $("#palette");
   const paletteInput = $("#palette-input");
   const paletteList = $("#palette-list");
-  let selected = 0;
-  let filtered = commands;
+  let selected = 0, filtered = commands;
 
   function openPalette() {
-    palette.hidden = false;
-    palette.classList.add("open");
-    paletteInput.value = "";
-    renderPalette();
-    paletteInput.focus();
+    palette.hidden = false; palette.classList.add("open");
+    paletteInput.value = ""; renderPalette(); paletteInput.focus();
   }
-  function closePalette() {
-    palette.classList.remove("open");
-    palette.hidden = true;
-  }
+  function closePalette() { palette.classList.remove("open"); palette.hidden = true; }
   function renderPalette() {
     const q = paletteInput.value.trim().toLowerCase();
     filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
     selected = 0;
-    paletteList.innerHTML = filtered
-      .map(
-        (c, i) =>
-          `<li><button type="button" role="option" aria-selected="${i === 0}" data-i="${i}">${escapeHtml(
-            c.label
-          )}</button></li>`
-      )
-      .join("");
+    paletteList.innerHTML = filtered.map((c, i) => `<li><button type="button" role="option" aria-selected="${i === 0}" data-i="${i}">${escapeHtml(c.label)}</button></li>`).join("");
   }
-
-  $("#cmd-open").addEventListener("click", openPalette);
-  palette.addEventListener("click", (e) => {
-    if (e.target === palette) closePalette();
+  $("#cmd-open")?.addEventListener("click", openPalette);
+  palette?.addEventListener("click", (e) => { if (e.target === palette) closePalette(); });
+  paletteInput?.addEventListener("input", renderPalette);
+  paletteList?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-i]"); if (!btn) return;
+    filtered[Number(btn.dataset.i)].run(); closePalette();
   });
-  paletteInput.addEventListener("input", renderPalette);
-  paletteList.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-i]");
-    if (!btn) return;
-    filtered[Number(btn.dataset.i)].run();
-    closePalette();
-  });
-  paletteInput.addEventListener("keydown", (e) => {
+  paletteInput?.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closePalette();
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      selected = Math.min(selected + 1, filtered.length - 1);
-      syncSel();
-    }
+    if (e.key === "ArrowDown") { e.preventDefault(); selected = Math.min(selected + 1, filtered.length - 1); syncSel(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); selected = Math.max(selected - 1, 0); syncSel(); }
+    if (e.key === "Enter" && filtered[selected]) { filtered[selected].run(); closePalette(); }
+  });
+  function syncSel() { $$("#palette-list button").forEach((b, i) => b.setAttribute("aria-selected", String(i === selected))); }
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.classList.contains("open") ? closePalette() : openPalette(); }
+    if (e.key === "Escape") { closePalette(); closeCase(); }
+  });
+
+  /* ---------- local terminal ---------- */
+  const log = $("#term-log");
+  const form = $("#term-form");
+  const history = [];
+  let histIdx = -1;
+  printTerm("session started · local demo · type help");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = $("#term-input");
+    const cmd = input.value.trim();
+    if (!cmd) return;
+    history.push(cmd); histIdx = history.length;
+    printTerm("> " + cmd);
+    runTerm(cmd);
+    input.value = "";
+  });
+  $("#term-input")?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      selected = Math.max(selected - 1, 0);
-      syncSel();
+      if (!history.length) return;
+      histIdx = Math.max(0, histIdx - 1);
+      e.target.value = history[histIdx] || "";
     }
-    if (e.key === "Enter" && filtered[selected]) {
-      filtered[selected].run();
-      closePalette();
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      histIdx = Math.min(history.length, histIdx + 1);
+      e.target.value = history[histIdx] || "";
     }
   });
-  function syncSel() {
-    $$("#palette-list button").forEach((b, i) => b.setAttribute("aria-selected", String(i === selected)));
+  function printTerm(line) {
+    if (!log) return;
+    log.textContent += (log.textContent ? "\n" : "") + line;
+    log.scrollTop = log.scrollHeight;
+  }
+  function runTerm(raw) {
+    const cmd = raw.toLowerCase().trim();
+    switch (cmd) {
+      case "help":
+      case "?":
+        printTerm("commands: help | whoami | skills | projects | experience | contact | clear | matrix");
+        break;
+      case "whoami":
+        printTerm(`${S.person.name} — ${S.person.role}`);
+        break;
+      case "skills":
+        printTerm(Object.keys(S.skills).map((k) => `${k}: ${S.skills[k].join(", ")}`).join("\n"));
+        break;
+      case "projects":
+        printTerm(S.projects.map((p) => `- ${p.title} [${p.status}]`).join("\n"));
+        break;
+      case "experience":
+        printTerm(S.experience.map((j) => `${j.hash} ${j.title} @ ${j.company} (${j.dates})`).join("\n"));
+        break;
+      case "contact":
+        printTerm(`${S.person.email}\n${S.person.linkedin}\n${S.person.github}`);
+        break;
+      case "clear":
+        log.textContent = "";
+        break;
+      case "matrix":
+        toggleMatrix();
+        break;
+      default:
+        printTerm("command not found: " + cmd);
+    }
   }
 
-  window.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      palette.classList.contains("open") ? closePalette() : openPalette();
-    }
-  });
-
   /* ---------- matrix easter egg ---------- */
-  let matrixOn = false;
-  let matrixRaf = 0;
+  let matrixOn = false, matrixRaf = 0, matrixSeq = "", konamiIdx = 0;
+  const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
   const matrixCanvas = $("#matrix-canvas");
-  const matrixBuf = [];
-  let matrixSeq = "";
-  const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-  let konamiIdx = 0;
-
-  window.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, textarea")) {
-      if (!palette.classList.contains("open")) matrixSeq += e.key.toLowerCase();
-      if (matrixSeq.includes("matrix")) {
-        matrixSeq = "";
-        toggleMatrix();
-      }
+  addEventListener("keydown", (e) => {
+    if (e.target.matches("input,textarea")) {
+      matrixSeq += e.key.toLowerCase();
+      if (matrixSeq.includes("matrix")) { matrixSeq = ""; toggleMatrix(); }
       if (matrixSeq.length > 12) matrixSeq = matrixSeq.slice(-12);
       return;
     }
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (key === konami[konamiIdx]) {
-      konamiIdx++;
-      if (konamiIdx === konami.length) {
-        konamiIdx = 0;
-        toggleMatrix();
-      }
-    } else {
-      konamiIdx = key === konami[0] ? 1 : 0;
-    }
+    if (key === konami[konamiIdx]) { konamiIdx++; if (konamiIdx === konami.length) { konamiIdx = 0; toggleMatrix(); } }
+    else konamiIdx = key === konami[0] ? 1 : 0;
   });
-
   function toggleMatrix() {
-    if (reduceMotion) {
-      toast("matrix disabled (reduced motion)");
-      return;
-    }
+    if (reduce) { toast("matrix disabled (reduced motion)"); return; }
     matrixOn = !matrixOn;
-    matrixCanvas.classList.toggle("on", matrixOn);
+    matrixCanvas?.classList.toggle("on", matrixOn);
     toast(matrixOn ? "matrix mode on" : "matrix mode off");
-    if (matrixOn) startMatrix();
-    else cancelAnimationFrame(matrixRaf);
+    if (matrixOn) startMatrix(); else cancelAnimationFrame(matrixRaf);
   }
-
   function startMatrix() {
+    if (!matrixCanvas) return;
     const ctx = matrixCanvas.getContext("2d");
+    const cols = [];
     const resize = () => {
-      matrixCanvas.width = window.innerWidth;
-      matrixCanvas.height = window.innerHeight;
-      const cols = Math.floor(matrixCanvas.width / 14);
-      matrixBuf.length = 0;
-      for (let i = 0; i < cols; i++) matrixBuf[i] = Math.random() * matrixCanvas.height;
+      matrixCanvas.width = innerWidth; matrixCanvas.height = innerHeight;
+      const n = Math.floor(matrixCanvas.width / 14);
+      cols.length = 0; for (let i = 0; i < n; i++) cols[i] = Math.random() * matrixCanvas.height;
     };
     resize();
-    window.addEventListener("resize", resize);
-    const glyphs = "01アイウエオカキクケコ<>[]";
+    const glyphs = "01アイウエオ<>[]";
     function draw() {
       if (!matrixOn) return;
-      ctx.fillStyle = "rgba(5,7,13,0.12)";
-      ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-      ctx.fillStyle = "#4ADE80";
-      ctx.font = "12px JetBrains Mono, monospace";
-      matrixBuf.forEach((y, i) => {
-        const x = i * 14;
-        const ch = glyphs[(Math.random() * glyphs.length) | 0];
-        ctx.fillText(ch, x, y);
-        matrixBuf[i] = y > matrixCanvas.height + Math.random() * 40 ? 0 : y + 14;
+      ctx.fillStyle = "rgba(5,7,13,0.12)"; ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      ctx.fillStyle = "#4ADE80"; ctx.font = "12px JetBrains Mono, monospace";
+      cols.forEach((y, i) => {
+        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * 14, y);
+        cols[i] = y > matrixCanvas.height + Math.random() * 40 ? 0 : y + 14;
       });
       matrixRaf = requestAnimationFrame(draw);
     }
     draw();
+    setTimeout(() => { if (matrixOn) toggleMatrix(); }, 8000);
   }
 
-  /* ---------- chat + Telegram bridge ---------- */
-  const log = $("#term-log");
-  const form = $("#term-form");
-  const KNOWN = new Set(["help", "whoami", "skills", "projects", "experience", "contact", "clear", "matrix", "whatsapp"]);
-  let sending = false;
-  let sessionId = localStorage.getItem("kayes_chat_session") || "";
-  let lastReplyTs = Number(localStorage.getItem("kayes_chat_after") || "0") || 0;
-  let pollTimer = 0;
-  let pollInflight = false;
-  const seenReplies = new Set();
-
-  botSay(`Hey — I'm kayes.ai.\nAsk about skills / projects / experience, or leave a message for Kayes.`);
-
-  startReplyPolling();
-
-  const nameInput = $("#chat-name");
-  const contactInput = $("#chat-contact");
-  if (nameInput) nameInput.value = localStorage.getItem("kayes_chat_name") || "";
-  if (contactInput) contactInput.value = localStorage.getItem("kayes_chat_contact") || "";
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = $("#term-input");
-    const raw = input.value.trim();
-    const visitor = getVisitor();
-    if (!raw || sending) return;
-    if (!visitor.name || !visitor.contact) {
-      botSay("Add your name and email/phone so Kayes can reach you back.");
-      (visitor.name ? contactInput : nameInput)?.focus();
-      return;
-    }
-    input.value = "";
-    localStorage.setItem("kayes_chat_name", visitor.name);
-    localStorage.setItem("kayes_chat_contact", visitor.contact);
-    userSay(raw);
-    handleChat(raw, visitor);
-  });
-
-  $$("#chat-hints [data-hint]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const text = btn.getAttribute("data-hint") || "";
-      const visitor = getVisitor();
-      if (sending) return;
-      // Local FAQ chips don't need contact; "message Kayes" does
-      const needsContact = !KNOWN.has(text.toLowerCase().trim().split(/\s+/)[0]) && text.toLowerCase() !== "help";
-      if (needsContact && text.toLowerCase() !== "help" && text.toLowerCase() !== "skills" && text.toLowerCase() !== "projects") {
-        if (!visitor.name || !visitor.contact) {
-          botSay("Add your name and email/phone above, then tap again.");
-          (visitor.name ? contactInput : nameInput)?.focus();
-          return;
-        }
-        localStorage.setItem("kayes_chat_name", visitor.name);
-        localStorage.setItem("kayes_chat_contact", visitor.contact);
-      }
-      userSay(text);
-      handleChat(text, visitor);
-    });
-  });
-
-  function getVisitor() {
-    return {
-      name: (nameInput?.value || "").trim(),
-      contact: (contactInput?.value || "").trim(),
-    };
-  }
-
-  function userSay(text) {
-    appendBubble("user", "you", text);
-  }
-
-  function botSay(text) {
-    appendBubble("bot", "kayes.ai", text);
-  }
-
-  function kayesSay(text) {
-    appendBubble("bot kayes", "Kayes", text);
-  }
-
-  function appendBubble(role, who, text) {
-    const el = document.createElement("div");
-    el.className = `chat-bubble ${role}`;
-    el.innerHTML = `<span class="who">${escapeHtml(who)}</span>${escapeHtml(text)}`;
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-  }
-
-  async function handleChat(raw, visitor = getVisitor()) {
-    const cmd = raw.toLowerCase().trim();
-
-    if (cmd === "help" || cmd === "?") {
-      botSay(
-        "I can answer: help · whoami · skills · projects · experience · contact\nAny other message is sent to Kayes — he'll reply here shortly.\nShortcuts: clear · matrix"
-      );
-      return;
-    }
-    if (cmd === "whoami") {
-      botSay(`${S.person.name}\n${S.person.role}\n${S.person.location}`);
-      return;
-    }
-    if (cmd === "skills") {
-      botSay(Object.keys(S.skills).map((k) => `${k}\n- ${S.skills[k].join(", ")}`).join("\n\n"));
-      return;
-    }
-    if (cmd === "projects") {
-      botSay(S.projects.map((p) => `• ${p.title} — ${p.subtitle}\n  ${p.blurb}`).join("\n\n"));
-      return;
-    }
-    if (cmd === "experience") {
-      botSay(
-        S.experience
-          .map((j) => `${j.title} @ ${j.company} (${j.dates})\n${j.bullets.map((b) => `• ${b}`).join("\n")}`)
-          .join("\n\n")
-      );
-      return;
-    }
-    if (cmd === "contact") {
-      botSay(`Email: ${S.person.email}\nType any message here to reach Kayes.`);
-      return;
-    }
-    if (cmd === "clear") {
-      log.innerHTML = "";
-      botSay("chat cleared.");
-      return;
-    }
-    if (cmd === "matrix") {
-      toggleMatrix();
-      botSay(matrixOn ? "matrix rain enabled." : "matrix rain disabled.");
-      return;
-    }
-    if (cmd === "whatsapp") {
-      openWhatsApp(`Hi Kayes — I found your portfolio (kayesroot.github.io).`);
-      return;
-    }
-
-    if (!KNOWN.has(cmd)) {
-      await sendTelegram(raw, visitor);
-    }
-  }
-
-  async function sendTelegram(message, visitor = getVisitor()) {
-    const endpoint = (S.person.telegramEndpoint || "").trim();
-    if (!endpoint) {
-      botSay("Chat bridge offline. Email " + S.person.email);
-      return;
-    }
-
-    sending = true;
-    const sendBtn = $("#chat-send");
-    if (sendBtn) sendBtn.disabled = true;
-
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          message,
-          name: visitor.name,
-          contact: visitor.contact,
-          sessionId: sessionId || undefined,
-          page: location.href,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || `HTTP ${res.status}`);
-      }
-      if (data.sessionId) {
-        sessionId = data.sessionId;
-        localStorage.setItem("kayes_chat_session", sessionId);
-      }
-      botSay("Got it — Kayes will reply shortly.");
-      startReplyPolling();
-    } catch (err) {
-      botSay(`Couldn't send. Try again or email ${S.person.email}.`);
-    } finally {
-      sending = false;
-      if (sendBtn) sendBtn.disabled = false;
-    }
-  }
-
-  function startReplyPolling() {
-    if (pollTimer) return;
-    const endpoint = (S.person.telegramEndpoint || "").trim();
-    if (!endpoint) return;
-
-    const tick = async () => {
-      if (!sessionId || pollInflight) return;
-      pollInflight = true;
-      try {
-        const url = `${endpoint}?session=${encodeURIComponent(sessionId)}&after=${lastReplyTs}`;
-        const res = await fetch(url);
-        const data = await res.json().catch(() => ({}));
-        if (!data.ok || !Array.isArray(data.messages)) return;
-        for (const m of data.messages) {
-          if (!m || !m.text) continue;
-          const id = String(m.id || `${m.ts}:${m.text}`);
-          if (seenReplies.has(id)) continue;
-          seenReplies.add(id);
-          kayesSay(m.text);
-          if (m.ts > lastReplyTs) lastReplyTs = m.ts;
-        }
-        localStorage.setItem("kayes_chat_after", String(lastReplyTs));
-      } catch {
-        /* ignore transient poll errors */
-      } finally {
-        pollInflight = false;
-      }
-    };
-
-    tick();
-    pollTimer = window.setInterval(tick, 2000);
-  }
-
-  function openWhatsApp(message) {
-    const phone = (S.person.whatsapp || "").replace(/\D/g, "");
-    if (!phone) {
-      botSay(`Email ${S.person.email}`);
-      return;
-    }
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-  }
+  console.log("%c kayes/root ", "background:#05070D;color:#22D3EE;padding:4px 8px;border:1px solid #22D3EE", "curious? try the terminal or ⌘K · github.com/K4Y35");
 
   function escapeHtml(str) {
-    return String(str)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+    return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   }
 })();
