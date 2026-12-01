@@ -7,7 +7,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = matchMedia("(pointer: coarse)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (reduce || coarse || saveData) { canvas.style.display = "none"; return; }
+  if (reduce || coarse || saveData) {
+    canvas.style.display = "none";
+    window.heroMesh = { burst() {}, start() {}, stop() {} };
+    return;
+  }
 
   const ctx = canvas.getContext("2d", { alpha: true });
   let nodes = [], raf = 0, w = 0, h = 0, running = false;
@@ -42,8 +46,21 @@
     }));
     packets.length = 0;
     for (let i = 0; i < Math.min(10, Math.floor(n / 5)); i++) {
-      packets.push({ a: (Math.random() * n) | 0, b: (Math.random() * n) | 0, t: Math.random() });
+      packets.push({ a: (Math.random() * n) | 0, b: (Math.random() * n) | 0, t: Math.random(), fast: false });
     }
+  }
+
+  function burst(count = 18) {
+    if (!nodes.length) return;
+    for (let i = 0; i < count; i++) {
+      packets.push({
+        a: (Math.random() * nodes.length) | 0,
+        b: (Math.random() * nodes.length) | 0,
+        t: Math.random() * 0.15,
+        fast: true,
+      });
+    }
+    start();
   }
 
   function step() {
@@ -75,13 +92,21 @@
         }
       }
     }
-    for (const p of packets) {
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const p = packets[i];
       const a = nodes[p.a % nodes.length], b = nodes[p.b % nodes.length];
-      if (!a || !b) continue;
-      p.t += 0.008; if (p.t > 1) { p.t = 0; p.a = (Math.random() * nodes.length) | 0; p.b = (Math.random() * nodes.length) | 0; }
-      const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-      ctx.fillStyle = "rgba(139,92,246,0.9)";
-      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+      if (!a || !b) { packets.splice(i, 1); continue; }
+      p.t += p.fast ? 0.03 : 0.008;
+      if (p.t > 1) {
+        if (p.fast) { packets.splice(i, 1); continue; }
+        p.t = 0;
+        p.a = (Math.random() * nodes.length) | 0;
+        p.b = (Math.random() * nodes.length) | 0;
+      }
+      const x = a.x + (b.x - a.x) * p.t;
+      const y = a.y + (b.y - a.y) * p.t;
+      ctx.fillStyle = p.fast ? "rgba(74,222,128,0.95)" : "rgba(139,92,246,0.9)";
+      ctx.beginPath(); ctx.arc(x, y, p.fast ? 3.2 : 2, 0, Math.PI * 2); ctx.fill();
     }
     for (const n of nodes) {
       ctx.fillStyle = "rgba(34,211,238,0.85)";
@@ -108,6 +133,8 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop(); else if (hero.getBoundingClientRect().bottom > 0) start();
   });
+
+  window.heroMesh = { burst, start, stop };
 
   resize();
   start();

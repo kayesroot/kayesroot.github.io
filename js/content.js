@@ -14,7 +14,8 @@ window.SITE = {
     timezoneLabel: "UTC+6",
     email: "kayes.root@gmail.com",
     linkedin: "https://www.linkedin.com/in/shakhawath-hussain-kayes/",
-    github: "https://github.com/K4Y35",
+    github: "https://github.com/kayesroot",
+    githubUser: "kayesroot",
     // Cloudflare Worker that forwards chat → Telegram (secrets stay on Worker)
     telegramEndpoint: "https://kayes-portfolio-telegram.kayesroot.workers.dev",
     cvPath: "assets/Shakhawath_Hussain_Kayes_CV.pdf",
@@ -22,6 +23,8 @@ window.SITE = {
     tagline: "I build fintech, ecommerce and real-time WebRTC platforms, end to end.",
     building: "fintech, ecommerce and real-time platforms",
     proof: ["3+ years", "fintech", "ecommerce", "real-time"],
+    recruiterBlurb:
+      "Shakhawath Hussain Kayes — Full Stack (Next.js/React/Node/TS) with WebRTC & fintech shipping experience. Open to remote roles. Portfolio: https://kayesroot.github.io/ · kayes.root@gmail.com",
   },
 
   about:
@@ -149,5 +152,34 @@ window.SITE = {
     school: "Leading University",
     location: "Sylhet, Bangladesh",
     dates: "2022 – 2025",
+  },
+
+  // Click a skill chip → one-line proof from real work
+  skillProofs: {
+    react: "Production UIs across ecommerce, POS and admin dashboards.",
+    next: "Recci BD storefront + admin on Next.js.",
+    typescript: "Typed full-stack features in production apps.",
+    javascript: "ES6+ across frontend and Node services.",
+    html: "Accessible, semantic layouts for storefronts and dashboards.",
+    css: "Responsive UI systems (Tailwind + custom CSS).",
+    tailwindcss: "Utility-first UI for ecommerce and admin panels.",
+    "framer-motion": "Motion-aware interfaces; portfolio itself uses intentional motion.",
+    node: "APIs and services for fintech, ecommerce and real-time platforms.",
+    express: "REST backends for storefronts, admin and POS flows.",
+    rest: "Auth’d API design for products, orders, wallets and admin ops.",
+    auth: "Secure authentication & authorization on client platforms.",
+    webrtc: "R-Link: multi-user video meetings with WebRTC.",
+    "socket.io": "Signaling + realtime channels for meetings and live UIs.",
+    websockets: "Low-latency event channels alongside Socket.IO / WebRTC.",
+    mysql: "Relational schemas for retail inventory and orders.",
+    postgres: "Ledger-friendly SQL — wallet balances & audit trails (in progress).",
+    mongodb: "Document stores where flexible catalogs fit better.",
+    schema: "Database design for inventory, orders and admin systems.",
+    query: "Query optimization for admin dashboards and retail ops.",
+    git: "Remote delivery with clear commit history and reviews.",
+    github: "Open profile + portfolio source on GitHub Pages.",
+    nginx: "Reverse-proxy and VPS deploys for client apps.",
+    vps: "Cloud / VPS deployment and maintenance for shipped products.",
+    sql: "SQL across MySQL/Postgres for transactional domains.",
   },
 };

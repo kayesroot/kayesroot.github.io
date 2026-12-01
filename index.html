@@ -49,7 +49,7 @@
           "addressCountry": "BD"
         },
         "sameAs": [
-          "https://github.com/K4Y35",
+          "https://github.com/kayesroot",
           "https://www.linkedin.com/in/shakhawath-hussain-kayes/"
         ],
         "knowsAbout": ["Next.js", "React", "TypeScript", "Node.js", "WebRTC", "Socket.IO"]
@@ -74,9 +74,11 @@
         <nav aria-label="Primary">
           <ul class="nav-links">
             <li><a href="#about">About</a></li>
+            <li><a href="#github">GitHub</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#terminal">Terminal</a></li>
             <li><a href="#chat">Chat</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -89,11 +91,13 @@
       </div>
       <div class="mobile-nav" id="mobile-nav" hidden>
         <a href="#about">About</a>
+        <a href="#github">GitHub</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#terminal">Terminal</a>
+        <a href="#lab">Lab</a>
         <a href="#chat">Chat</a>
         <a href="#contact">Contact</a>
       </div>
@@ -128,31 +132,34 @@
             <div class="hero-links">
               <a href="mailto:kayes.root@gmail.com" aria-label="Email Kayes">Email</a>
               <a href="https://www.linkedin.com/in/shakhawath-hussain-kayes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
-              <a href="https://github.com/K4Y35" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a>
+              <a href="https://github.com/kayesroot" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a>
             </div>
           </div>
-          <div class="avatar-wrap" aria-hidden="true">
-            <div class="core-node">
-              <div class="core-orbit core-orbit-a"></div>
-              <div class="core-orbit core-orbit-b"></div>
+          <div class="avatar-wrap">
+            <div class="core-node" id="core-node">
+              <div class="core-orbit core-orbit-a" aria-hidden="true"></div>
+              <div class="core-orbit core-orbit-b" aria-hidden="true"></div>
               <div class="core-panel">
-                <div class="core-scan"></div>
+                <div class="core-scan" aria-hidden="true"></div>
                 <svg class="core-mesh" viewBox="0 0 200 200" role="img" aria-label="Realtime mesh">
-                  <g stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+                  <g class="mesh-wires" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.5" fill="none">
                     <path d="M100 42 L148 70 L148 130 L100 158 L52 130 L52 70 Z" />
-                    <path d="M100 42 L100 100" /><path d="M148 70 L100 100" /><path d="M148 130 L100 100" />
-                    <path d="M100 158 L100 100" /><path d="M52 130 L100 100" /><path d="M52 70 L100 100" />
+                    <path class="mesh-spoke" d="M100 42 L100 100" /><path class="mesh-spoke" d="M148 70 L100 100" /><path class="mesh-spoke" d="M148 130 L100 100" />
+                    <path class="mesh-spoke" d="M100 158 L100 100" /><path class="mesh-spoke" d="M52 130 L100 100" /><path class="mesh-spoke" d="M52 70 L100 100" />
                   </g>
-                  <circle cx="100" cy="100" r="5" fill="#4ADE80" />
-                  <circle cx="100" cy="42" r="3.5" fill="#22D3EE" /><circle cx="148" cy="70" r="3" fill="#22D3EE" />
-                  <circle cx="148" cy="130" r="3" fill="#22D3EE" /><circle cx="100" cy="158" r="3.5" fill="#22D3EE" />
-                  <circle cx="52" cy="130" r="3" fill="#22D3EE" /><circle cx="52" cy="70" r="3" fill="#22D3EE" />
+                  <circle class="mesh-hub" cx="100" cy="100" r="5" fill="#4ADE80" />
+                  <circle class="mesh-peer" cx="100" cy="42" r="3.5" fill="#22D3EE" /><circle class="mesh-peer" cx="148" cy="70" r="3" fill="#22D3EE" />
+                  <circle class="mesh-peer" cx="148" cy="130" r="3" fill="#22D3EE" /><circle class="mesh-peer" cx="100" cy="158" r="3.5" fill="#22D3EE" />
+                  <circle class="mesh-peer" cx="52" cy="130" r="3" fill="#22D3EE" /><circle class="mesh-peer" cx="52" cy="70" r="3" fill="#22D3EE" />
+                  <circle class="mesh-packet" cx="100" cy="100" r="2.5" fill="#A78BFA" opacity="0" />
                 </svg>
                 <div class="core-chip">
                   <code>&lt;/&gt;</code>
-                  <span class="chip-status"><i></i> ONLINE</span>
+                  <button type="button" class="chip-status" id="signal-ping" aria-label="Ping WebRTC mesh">
+                    <i aria-hidden="true"></i> ONLINE
+                  </button>
                 </div>
-                <div class="core-meta"><span>NODE · WEBRTC</span><span>MESH · LIVE</span></div>
+                <div class="core-meta" aria-hidden="true"><span>NODE · WEBRTC</span><span>MESH · LIVE</span></div>
               </div>
             </div>
           </div>
@@ -176,13 +183,30 @@
         </div>
       </section>
 
+      <!-- GITHUB ACTIVITY -->
+      <section id="github">
+        <div class="container">
+          <header class="section-head">
+            <p class="mono-label">// github</p>
+            <h2 class="decode-target">Public activity</h2>
+            <p>Live from GitHub — recent repos and public events.</p>
+          </header>
+          <div class="gh-strip" id="gh-strip" aria-live="polite">
+            <div class="gh-loading glass">fetching github.com/kayesroot…</div>
+          </div>
+          <p class="gh-foot">
+            <a href="https://github.com/kayesroot" target="_blank" rel="noopener noreferrer">Open profile →</a>
+          </p>
+        </div>
+      </section>
+
       <!-- 02 SKILLS -->
       <section id="skills">
         <div class="container">
           <header class="section-head">
             <p class="mono-label">02. skills</p>
             <h2 class="decode-target">Technical skills</h2>
-            <p>Filterable dependency graph — from the CV only.</p>
+            <p>Filterable dependency graph — click a package for a one-line proof.</p>
           </header>
           <div class="skills-toolbar" role="toolbar" aria-label="Filter skills by category">
             <button type="button" class="skill-filter is-active" data-filter="all" aria-pressed="true">all</button>
@@ -258,7 +282,7 @@
           </header>
           <div class="git-log" id="git-log">
             <div class="git-track" aria-hidden="true"></div>
-            <article class="commit glass reveal" data-hash="a3f91c2">
+            <article class="commit glass reveal" data-hash="a3f91c2" data-projects="sfu">
               <div class="commit-meta">
                 <span class="commit-hash">commit a3f91c2</span>
                 <span class="commit-date">2025 – 2026</span>
@@ -269,7 +293,7 @@
                 <li>Developed video communication features and optimized real-time systems to support multiple concurrent users.</li>
               </ul>
             </article>
-            <article class="commit glass reveal" data-hash="7e2b0d4">
+            <article class="commit glass reveal" data-hash="7e2b0d4" data-projects="ledger">
               <div class="commit-meta">
                 <span class="commit-hash">commit 7e2b0d4</span>
                 <span class="commit-date">2023 – 2025</span>
@@ -281,7 +305,7 @@
                 <li>Implemented secure authentication, third-party API integrations and scalable backend services.</li>
               </ul>
             </article>
-            <article class="commit glass reveal" data-hash="c91e8a1">
+            <article class="commit glass reveal" data-hash="c91e8a1" data-projects="recci,movr,hasan">
               <div class="commit-meta">
                 <span class="commit-hash">commit c91e8a1</span>
                 <span class="commit-date">2023 – Present</span>
@@ -305,18 +329,26 @@
             <p>Public-level descriptions only. Architecture visuals are generated diagrams, not client screenshots.</p>
           </header>
           <div class="projects-grid">
-            <article class="project-card glass reveal tilt" data-project="recci">
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 320 180" class="arch-svg">
-                  <rect x="20" y="30" width="80" height="40" rx="6" fill="none" stroke="#22D3EE" />
-                  <text x="60" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Storefront</text>
-                  <rect x="120" y="70" width="80" height="40" rx="6" fill="none" stroke="#8B5CF6" />
-                  <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">API</text>
-                  <rect x="220" y="30" width="80" height="40" rx="6" fill="none" stroke="#22D3EE" />
-                  <text x="260" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Admin</text>
-                  <rect x="120" y="130" width="80" height="30" rx="6" fill="none" stroke="#4ADE80" />
-                  <text x="160" y="150" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">DB / Inventory</text>
+            <article class="project-card glass reveal tilt" data-project="recci" data-exp="c91e8a1">
+              <div class="project-visual">
+                <svg viewBox="0 0 320 180" class="arch-svg" role="img" aria-label="Recci BD architecture — hover nodes">
                   <path d="M100 50 H120 M200 90 H220 M160 110 V130" stroke="#22D3EE" stroke-opacity="0.5" fill="none" />
+                  <g class="arch-node" tabindex="0" data-tip="Customer storefront: catalog, cart, checkout">
+                    <rect x="20" y="30" width="80" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                    <text x="60" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Storefront</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="REST APIs for products, stock, categories, orders">
+                    <rect x="120" y="70" width="80" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#8B5CF6" />
+                    <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">API</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Admin dashboard for ops and catalog control">
+                    <rect x="220" y="30" width="80" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                    <text x="260" y="55" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Admin</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Inventory + order persistence">
+                    <rect x="120" y="130" width="80" height="30" rx="6" fill="rgba(5,7,13,.55)" stroke="#4ADE80" />
+                    <text x="160" y="150" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">DB / Inventory</text>
+                  </g>
                 </svg>
               </div>
               <div class="project-body">
@@ -330,14 +362,18 @@
               </div>
             </article>
 
-            <article class="project-card glass reveal tilt" data-project="movr">
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 320 180" class="arch-svg">
-                  <rect x="30" y="40" width="100" height="100" rx="8" fill="none" stroke="#22D3EE" />
-                  <text x="80" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Storefront</text>
-                  <rect x="190" y="40" width="100" height="100" rx="8" fill="none" stroke="#8B5CF6" />
-                  <text x="240" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Admin</text>
+            <article class="project-card glass reveal tilt" data-project="movr" data-exp="c91e8a1">
+              <div class="project-visual">
+                <svg viewBox="0 0 320 180" class="arch-svg" role="img" aria-label="MOVR architecture — hover nodes">
                   <path d="M130 90 H190" stroke="#22D3EE" stroke-opacity="0.5" />
+                  <g class="arch-node" tabindex="0" data-tip="Responsive gadget catalog + cart for shoppers">
+                    <rect x="30" y="40" width="100" height="100" rx="8" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                    <text x="80" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Storefront</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Product and order management for the seller">
+                    <rect x="190" y="40" width="100" height="100" rx="8" fill="rgba(5,7,13,.55)" stroke="#8B5CF6" />
+                    <text x="240" y="95" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Admin</text>
+                  </g>
                 </svg>
               </div>
               <div class="project-body">
@@ -350,16 +386,22 @@
               </div>
             </article>
 
-            <article class="project-card glass reveal tilt" data-project="hasan">
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 320 180" class="arch-svg">
-                  <rect x="40" y="50" width="110" height="70" rx="8" fill="none" stroke="#22D3EE" />
-                  <text x="95" y="90" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">POS Terminal</text>
-                  <rect x="180" y="40" width="100" height="40" rx="6" fill="none" stroke="#8B5CF6" />
-                  <text x="230" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Inventory</text>
-                  <rect x="180" y="100" width="100" height="40" rx="6" fill="none" stroke="#4ADE80" />
-                  <text x="230" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Transactions</text>
+            <article class="project-card glass reveal tilt" data-project="hasan" data-exp="c91e8a1">
+              <div class="project-visual">
+                <svg viewBox="0 0 320 180" class="arch-svg" role="img" aria-label="Hasan Trade POS architecture — hover nodes">
                   <path d="M150 85 H180 M150 95 H180" stroke="#22D3EE" stroke-opacity="0.45" />
+                  <g class="arch-node" tabindex="0" data-tip="Counter UI for sales processing">
+                    <rect x="40" y="50" width="110" height="70" rx="8" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                    <text x="95" y="90" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">POS Terminal</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Stock tracking tied to each sale">
+                    <rect x="180" y="40" width="100" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#8B5CF6" />
+                    <text x="230" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Inventory</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Sale records and admin workflows">
+                    <rect x="180" y="100" width="100" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#4ADE80" />
+                    <text x="230" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Transactions</text>
+                  </g>
                 </svg>
               </div>
               <div class="project-body">
@@ -372,14 +414,26 @@
               </div>
             </article>
 
-            <article class="project-card glass reveal tilt coming" data-project="sfu">
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 320 180" class="arch-svg">
-                  <circle cx="160" cy="90" r="22" fill="none" stroke="#4ADE80" />
-                  <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">SFU</text>
-                  <circle cx="60" cy="50" r="14" fill="none" stroke="#22D3EE" /><circle cx="260" cy="50" r="14" fill="none" stroke="#22D3EE" />
-                  <circle cx="60" cy="130" r="14" fill="none" stroke="#22D3EE" /><circle cx="260" cy="130" r="14" fill="none" stroke="#22D3EE" />
+            <article class="project-card glass reveal tilt coming" data-project="sfu" data-exp="a3f91c2">
+              <div class="project-visual">
+                <svg viewBox="0 0 320 180" class="arch-svg" role="img" aria-label="SFU meeting architecture — hover nodes">
                   <path d="M74 55 L140 80 M246 55 L180 80 M74 125 L140 100 M246 125 L180 100" stroke="#22D3EE" stroke-opacity="0.45" />
+                  <g class="arch-node" tabindex="0" data-tip="Selective Forwarding Unit — routes media streams">
+                    <circle cx="160" cy="90" r="22" fill="rgba(5,7,13,.55)" stroke="#4ADE80" />
+                    <text x="160" y="95" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">SFU</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Peer A — camera / mic uplink">
+                    <circle cx="60" cy="50" r="14" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Peer B — camera / mic uplink">
+                    <circle cx="260" cy="50" r="14" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Peer C — camera / mic uplink">
+                    <circle cx="60" cy="130" r="14" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Peer D — camera / mic uplink">
+                    <circle cx="260" cy="130" r="14" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                  </g>
                 </svg>
               </div>
               <div class="project-body">
@@ -392,16 +446,22 @@
               </div>
             </article>
 
-            <article class="project-card glass reveal tilt coming" data-project="ledger">
-              <div class="project-visual" aria-hidden="true">
-                <svg viewBox="0 0 320 180" class="arch-svg">
-                  <rect x="40" y="60" width="90" height="50" rx="6" fill="none" stroke="#22D3EE" />
-                  <text x="85" y="90" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Wallet API</text>
-                  <rect x="190" y="40" width="90" height="40" rx="6" fill="none" stroke="#8B5CF6" />
-                  <text x="235" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Ledger</text>
-                  <rect x="190" y="100" width="90" height="40" rx="6" fill="none" stroke="#4ADE80" />
-                  <text x="235" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Balances</text>
+            <article class="project-card glass reveal tilt coming" data-project="ledger" data-exp="7e2b0d4">
+              <div class="project-visual">
+                <svg viewBox="0 0 320 180" class="arch-svg" role="img" aria-label="Wallet ledger architecture — hover nodes">
                   <path d="M130 85 H190 M235 80 V100" stroke="#22D3EE" stroke-opacity="0.45" />
+                  <g class="arch-node" tabindex="0" data-tip="Transfer / wallet endpoints for clients">
+                    <rect x="40" y="60" width="90" height="50" rx="6" fill="rgba(5,7,13,.55)" stroke="#22D3EE" />
+                    <text x="85" y="90" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Wallet API</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Double-entry entries for every money move">
+                    <rect x="190" y="40" width="90" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#8B5CF6" />
+                    <text x="235" y="65" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Ledger</text>
+                  </g>
+                  <g class="arch-node" tabindex="0" data-tip="Derived balances from ledger posts">
+                    <rect x="190" y="100" width="90" height="40" rx="6" fill="rgba(5,7,13,.55)" stroke="#4ADE80" />
+                    <text x="235" y="125" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Balances</text>
+                  </g>
                 </svg>
               </div>
               <div class="project-body">
@@ -438,7 +498,7 @@
           <header class="section-head">
             <p class="mono-label">// shell</p>
             <h2 class="decode-target">Interactive terminal</h2>
-            <p>Local demo — nothing is sent anywhere. Try <code>help</code>, <code>skills</code>, <code>projects</code>, <code>experience</code>, <code>contact</code>, <code>clear</code>.</p>
+            <p>Local demo — nothing is sent anywhere. Try <code>help</code>, <code>npm install kayes</code>, or <code>lab</code>.</p>
           </header>
           <div class="glass mini-term reveal">
             <div class="term-note">local demo · offline · no network</div>
@@ -447,6 +507,26 @@
               <label for="term-input" class="prompt">&gt;</label>
               <input id="term-input" name="cmd" spellcheck="false" placeholder="type a command…" aria-label="Terminal command" />
             </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB (unlocked via terminal) -->
+      <section id="lab" class="lab-section" hidden>
+        <div class="container">
+          <header class="section-head">
+            <p class="mono-label">// lab</p>
+            <h2 class="decode-target">Signal lab</h2>
+            <p>Unlocked via <code>npm install kayes</code> — a tiny WebRTC-style signaling playground.</p>
+          </header>
+          <div class="glass lab-panel reveal in">
+            <div class="lab-toolbar">
+              <button type="button" class="btn btn-primary" id="lab-ping">Send offer</button>
+              <button type="button" class="btn btn-ghost" id="lab-reset">Reset</button>
+              <span class="lab-state" id="lab-state">idle</span>
+            </div>
+            <canvas id="lab-canvas" class="lab-canvas" width="640" height="220" aria-label="Signaling visualization"></canvas>
+            <p class="lab-hint">Simulated offer → answer handshake. No cameras, no network — pure demo.</p>
           </div>
         </div>
       </section>
@@ -461,13 +541,17 @@
           </header>
           <div class="glass chat-shell reveal">
             <div class="chat-top">
-              <span class="chat-dot" aria-hidden="true"></span>
+              <span class="chat-dot" id="chat-dot" aria-hidden="true"></span>
               <div>
                 <strong>kayes.ai</strong>
-                <span class="chat-sub">portfolio chat</span>
+                <span class="chat-sub" id="chat-sub">portfolio chat</span>
               </div>
             </div>
             <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <div class="chat-typing" id="chat-typing" hidden>
+              <span class="chat-typing-label">Kayes is typing</span>
+              <span class="chat-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
             <form class="chat-form" id="chat-form" autocomplete="on">
               <div class="chat-fields">
                 <label class="sr-only" for="chat-name">Your name</label>
@@ -500,7 +584,7 @@
               <button class="btn btn-ghost magnetic" type="button" id="copy-email" aria-label="Copy email address">Copy email</button>
               <a class="btn btn-ghost magnetic" href="#chat" aria-label="Open chat with Kayes">Chat</a>
               <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/shakhawath-hussain-kayes/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">LinkedIn</a>
-              <a class="btn btn-ghost magnetic" href="https://github.com/K4Y35" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">GitHub</a>
+              <a class="btn btn-ghost magnetic" href="https://github.com/kayesroot" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub">GitHub</a>
               <a class="btn btn-ghost magnetic" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download aria-label="Download CV PDF">Download CV</a>
             </div>
             <p class="contact-note">Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette (or the ⌘K button).</p>
@@ -516,9 +600,10 @@
       </div>
     </footer>
 
-    <aside class="status-widget" aria-live="polite">
+    <aside class="status-widget" id="status-widget" aria-live="polite" title="Open chat">
       <div class="row"><span class="dot" aria-hidden="true">●</span><span>Available for remote work</span></div>
       <div class="row" id="status-time">Sylhet · … · UTC+6</div>
+      <div class="row status-hint">usually replies within a few hours · chat →</div>
     </aside>
 
     <div class="palette-overlay" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
@@ -543,6 +628,7 @@
       </div>
     </div>
 
+    <div class="arch-tip" id="arch-tip" role="tooltip" hidden></div>
     <div class="toast" id="toast" role="status"></div>
 
     <noscript>
