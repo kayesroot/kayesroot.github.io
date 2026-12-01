@@ -1,0 +1,11 @@
+name = "kayes-portfolio-telegram"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "CHAT"
+id = "00de6169ac5c4dd7ba4131a391024a26"
+
+# Secrets:
+# npx wrangler secret put TELEGRAM_BOT_TOKEN
+# npx wrangler secret put TELEGRAM_CHAT_ID

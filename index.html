@@ -1,483 +1,339 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>K4Y35</title>
-    <link rel="stylesheet" href="styles/styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-      integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shakhawath Hussain Kayes — Full Stack Software Engineer</title>
+    <meta
+      name="description"
+      content="Full Stack Software Engineer in Sylhet building fintech, ecommerce, and real-time WebRTC platforms with Next.js, React, Node.js, and TypeScript. Open to remote roles."
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+    <meta name="theme-color" content="#05070D" />
+    <link rel="canonical" href="https://kayesroot.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kayesroot.github.io/" />
+    <meta property="og:title" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full Stack Software Engineer building fintech, ecommerce, and real-time WebRTC platforms. Open to remote roles."
     />
-    <link rel="icon" type="image/x-icon" href="./img/fav.png" />
+    <meta property="og:image" content="https://kayesroot.github.io/assets/img/og.svg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shakhawath Hussain Kayes — Full Stack Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Software Engineer building fintech, ecommerce, and real-time WebRTC platforms. Open to remote roles."
+    />
+    <meta name="twitter:image" content="https://kayesroot.github.io/assets/img/og.svg" />
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shakhawath Hussain Kayes",
+        "jobTitle": "Full Stack Software Engineer",
+        "url": "https://kayesroot.github.io/",
+        "email": "mailto:kayes.root@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Sylhet",
+          "addressCountry": "BD"
+        },
+        "sameAs": [
+          "https://github.com/K4Y35",
+          "https://www.linkedin.com/in/shakhawath-hussain-kayes/"
+        ],
+        "knowsAbout": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Node.js",
+          "WebRTC",
+          "Socket.IO"
+        ]
+      }
+    </script>
   </head>
-  <body class="main-content">
-    <header class="container header active" id="home">
-      <div class="header-content">
-        <div class="left-header">
-          <div class="h-shape"></div>
-          <div class="image">
-            <img src="img/ver.jpg" alt="" />
-          </div>
-        </div>
-        <div class="right-header">
-          <h1 class="name">
-            Hi, I'm <span><a href="https://www.protectedtext.com/k4rr" >KAYES</a></span>
-            A Web Developer.
-          </h1>
-          <p>
-            I'm a Passionate Full Stack Web Developer, I love to create
-            beautiful and functional websites.
-          </p>
-          <div class="btn-con">
-            <a href="" class="main-btn">
-              <span class="btn-text">Download CV</span>
-              <span class="btn-icon"><i class="fas fa-download"></i></span>
-            </a>
-          </div>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <canvas class="matrix-canvas" id="matrix-canvas" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="logo" href="#top">kayes<span>/</span>root</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            ◐
+          </button>
+          <button class="icon-btn" id="cmd-open" type="button" aria-label="Open command palette" title="Command palette (⌘K)">
+            ⌘K
+          </button>
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            ☰
+          </button>
         </div>
       </div>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
     </header>
-    <main>
-      <section class="container about" id="about">
-        <div class="main-title">
-          <h2>About <span>me</span><span class="bg-text">my stats</span></h2>
-        </div>
-        <div class="about-container">
-          <div class="left-about">
-            <h4>Information About me</h4>
-            <p>
-              I am a passionate MERN Stack and WordPress developer who is
-              passionate about making error-free and professional websites with
-              100% client satisfaction. I love to solve real-world problems. I
-              have developed multiple websites and also worked in many team
-              projects some of them are updated in my GitHub profile you can
-              check them there. I have expertise in developing Business
-              Websites, Landing pages, E-commerce Websites, or any kind of
-              website as required using MERN Stack or WordPress.
+
+    <main id="main">
+      <section class="hero" id="top" aria-label="Introduction">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scanlines" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div>
+            <p class="mono-label">// hero · mission control</p>
+            <div class="terminal-box" aria-live="polite">
+              <p class="term-line" id="term-line-1"></p>
+              <p class="term-line" id="term-line-2"></p>
+              <p class="term-line" id="term-line-3"></p>
+            </div>
+            <h1 class="sr-only">Shakhawath Hussain Kayes — Full Stack Software Engineer</h1>
+            <p class="hero-sub">
+              Remote-ready full stack engineer. Clear stack. Real products. Real-time systems.
             </p>
-            <div class="btn-con">
-              <a href="#" class="main-btn">
-                <span class="btn-text">Download CV</span>
-                <span class="btn-icon"><i class="fas fa-download"></i></span>
+            <div class="btn-row">
+              <a class="btn btn-primary magnetic" href="#projects">View projects</a>
+              <a class="btn btn-ghost magnetic" id="download-cv" href="assets/Shakhawath_Hussain_Kayes_CV.pdf" download>
+                Download CV
               </a>
+              <a class="btn btn-ghost magnetic" href="#contact">Contact me</a>
             </div>
           </div>
-          <div class="right-about">
-            <div class="about-item">
-              <div class="abt-text">
-                <p class="large-text">50+</p>
-                <p class="small-text">
-                  Projects <br />
-                  Completed
-                </p>
-              </div>
-            </div>
-            <div class="about-item">
-              <div class="abt-text">
-                <p class="large-text">2+</p>
-                <p class="small-text">
-                  Years of <br />
-                  experience
-                </p>
-              </div>
-            </div>
-            <div class="about-item">
-              <div class="abt-text">
-                <p class="large-text">50+</p>
-                <p class="small-text">
-                  Happy <br />
-                  Clients
-                </p>
-              </div>
-            </div>
-            <div class="about-item">
-              <div class="abt-text">
-                <p class="large-text">35+</p>
-                <p class="small-text">
-                  Customer <br />
-                  reviews
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="about-stats">
-          <h4 class="stat-title">My Skills</h4>
-          <div class="progress-bars">
-            <div class="progress-bar">
-              <p class="prog-title">html5</p>
-              <div class="progress-con">
-                <p class="prog-text">97%</p>
-                <div class="progress">
-                  <span class="html"></span>
+          <div class="avatar-wrap reveal" aria-hidden="true">
+            <div class="core-node">
+              <div class="core-orbit core-orbit-a"></div>
+              <div class="core-orbit core-orbit-b"></div>
+              <div class="core-orbit core-orbit-c"></div>
+              <span class="core-sat s1"></span>
+              <span class="core-sat s2"></span>
+              <span class="core-sat s3"></span>
+              <span class="core-sat s4"></span>
+              <div class="core-panel">
+                <div class="core-scan"></div>
+                <svg class="core-mesh" viewBox="0 0 200 200" role="img" aria-label="Realtime mesh node">
+                  <defs>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35" />
+                      <stop offset="70%" stop-color="#22D3EE" stop-opacity="0.05" />
+                      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="78" fill="url(#coreGlow)" />
+                  <!-- mesh links -->
+                  <g class="mesh-links" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+                    <path d="M100 42 L148 70 L148 130 L100 158 L52 130 L52 70 Z" />
+                    <path d="M100 42 L100 100 L148 70" />
+                    <path d="M100 100 L148 130" />
+                    <path d="M100 100 L52 130" />
+                    <path d="M100 100 L52 70" />
+                    <path d="M100 100 L100 158" />
+                    <path d="M52 70 L148 130" stroke-opacity="0.35" />
+                    <path d="M148 70 L52 130" stroke-opacity="0.35" />
+                  </g>
+                  <g class="mesh-nodes" fill="#22D3EE">
+                    <circle class="pulse-n" cx="100" cy="42" r="3.5" />
+                    <circle class="pulse-n d1" cx="148" cy="70" r="3" />
+                    <circle class="pulse-n d2" cx="148" cy="130" r="3" />
+                    <circle class="pulse-n d3" cx="100" cy="158" r="3.5" />
+                    <circle class="pulse-n d4" cx="52" cy="130" r="3" />
+                    <circle class="pulse-n d5" cx="52" cy="70" r="3" />
+                    <circle cx="100" cy="100" r="5" fill="#4ADE80" />
+                  </g>
+                  <!-- packets traveling along paths -->
+                  <circle class="pkt p1" r="2.2" fill="#4ADE80">
+                    <animateMotion dur="3.2s" repeatCount="indefinite" path="M100 42 L148 70 L148 130 L100 158 L52 130 L52 70 Z" />
+                  </circle>
+                  <circle class="pkt p2" r="2" fill="#8B5CF6">
+                    <animateMotion dur="4s" repeatCount="indefinite" path="M52 70 L100 100 L148 130" />
+                  </circle>
+                </svg>
+                <div class="core-chip">
+                  <span class="chip-edge"></span>
+                  <code class="chip-tag">core</code>
+                  <strong class="chip-id" aria-hidden="true">&lt;/&gt;</strong>
+                  <span class="chip-status"><i></i> ONLINE</span>
                 </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">css3</p>
-              <div class="progress-con">
-                <p class="prog-text">95%</p>
-                <div class="progress">
-                  <span class="css"></span>
+                <div class="core-meta">
+                  <span>NODE · WEBRTC</span>
+                  <span>MESH · LIVE</span>
                 </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">javascript</p>
-              <div class="progress-con">
-                <p class="prog-text">90%</p>
-                <div class="progress">
-                  <span class="js"></span>
-                </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">ReactJS</p>
-              <div class="progress-con">
-                <p class="prog-text">90%</p>
-                <div class="progress">
-                  <span class="react"></span>
-                </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">NodeJS</p>
-              <div class="progress-con">
-                <p class="prog-text">87%</p>
-                <div class="progress">
-                  <span class="node"></span>
-                </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">Python</p>
-              <div class="progress-con">
-                <p class="prog-text">60%</p>
-                <div class="progress">
-                  <span class="python"></span>
-                </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <p class="prog-title">WordPress</p>
-              <div class="progress-con">
-                <p class="prog-text">98%</p>
-                <div class="progress">
-                  <span class="python"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <h4 class="stat-title">My Timeline</h4>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="tl-icon">
-              <i class="fas fa-briefcase"></i>
-            </div>
-            <p class="tl-duration">2023 - present</p>
-            <h5>Web Developer<span> - Local Company</span></h5>
-            <p></p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="tl-icon">
-              <i class="fas fa-briefcase"></i>
-            </div>
-            <p class="tl-duration">2021 - 2025</p>
-            <h5>
-              Computer Science & Engineering Degree<span>
-                - Leading University</span
-              >
-            </h5>
-            <p></p>
-          </div>
-          <div class="timeline-item">
-            <div class="tl-icon">
-              <i class="fas fa-briefcase"></i>
-            </div>
-            <p class="tl-duration">2022 - 2023</p>
-            <h5>Front End developer<span> - Local Software Company</span></h5>
-            <p></p>
-          </div>
-        </div>
-      </section>
-      <section class="container" id="portfolio">
-        <div class="main-title">
-          <h2>My <span>Portfolio</span><span class="bg-text">My Work</span></h2>
-        </div>
-        <p class="port-text">
-          Here is some of my work that I've done in various programming
-          languages.
-        </p>
-        <div class="portfolios">
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/hotgrill.png" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Hot-Grill Restaurant</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fas fa-globe"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="./img/organik Shop.png" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Organik Shop</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="http://organik-shop.infinityfreeapp.com/" class="icon">
-                  <i class="fas fa-globe"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/psychic.png" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Psychic Website</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="https://stockyardspsychic.com" class="icon">
-                  <i class="fas fa-globe"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/port1.jpg" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Project Source</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-behance"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/port3.jpg" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Project Source</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-behance"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/port2.jpg" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Project Source</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-behance"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="portfolio-item">
-            <div class="image">
-              <img src="img/port7.jpg" alt="" />
-            </div>
-            <div class="hover-items">
-              <h3>Project Source</h3>
-              <div class="icons">
-                <a href="#" class="icon">
-                  <i class="fab fa-github"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-behance"></i>
-                </a>
-                <a href="#" class="icon">
-                  <i class="fab fa-youtube"></i>
-                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="container contact" id="contact">
-        <div class="contact-container">
-          <div class="main-title">
-            <h2>Contact <span>Me</span><span class="bg-text">Contact</span></h2>
+      <section id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">$ whoami</p>
+            <h2>About</h2>
           </div>
-          <div class="contact-content-con">
-            <div class="left-contact">
-              <h4>Contact me here</h4>
-              <p>Let's Work Together.</p>
-              <div class="contact-info">
-                <div class="contact-item">
-                  <div class="icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Location</span>
-                  </div>
-                  <p>: Sylhet, Bangladesh</p>
-                </div>
-                <div class="contact-item">
-                  <div class="icon">
-                    <i class="fas fa-envelope"></i>
-                    <span>Email</span>
-                  </div>
-                  <p>
-                    <span>: kayes.root@gmail.com</span>
-                  </p>
-                </div>
-                <div class="contact-item">
-                  <div class="icon">
-                    <i class="fas fa-user-graduate"></i>
-                    <span>Education</span>
-                  </div>
-                  <p>
-                    <span>: Leading University, Sylhet Bangladesh</span>
-                  </p>
-                </div>
-                <div class="contact-item">
-                  <div class="icon">
-                    <i class="fas fa-user-graduate"></i>
-                    <span>Mobile Number</span>
-                  </div>
-                  <p>
-                    <span>: +8801637763266</span>
-                  </p>
-                </div>
-                <div class="contact-item">
-                  <div class="icon">
-                    <i class="fas fa-globe-africa"></i>
-                    <span>Languages</span>
-                  </div>
-                  <p>
-                    <span>: English, Bangla, Hindi</span>
-                  </p>
-                </div>
-              </div>
-              <div class="contact-icons">
-                <div class="contact-icon">
-                  <a href="https://www.facebook.com/kayesk6/" target="_blank">
-                    <i class="fab fa-facebook-f"></i>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/kayesk6/"
-                    target="_blank"
-                  >
-                    <i class="fab fa-linkedin"></i>
-                  </a>
-                  <a href="https://github.com/K4Y35" target="_blank">
-                    <i class="fab fa-github"></i>
-                  </a>
-                </div>
+          <article class="glass about-card reveal">
+            <p id="about-text"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">01. skills</p>
+            <h2>Technical skills</h2>
+            <p>Grouped from the CV. Hover or tap a chip to highlight.</p>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">02. experience</p>
+            <h2>Experience</h2>
+          </div>
+          <div class="timeline" id="timeline">
+            <div class="timeline-track" aria-hidden="true"></div>
+            <div id="experience-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">03. projects</p>
+            <h2>Projects</h2>
+            <p>Client work described at a public level. Stock images are decorative placeholders.</p>
+          </div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">04. education</p>
+            <h2>Education</h2>
+          </div>
+          <article class="glass edu-card reveal" id="education-card"></article>
+        </div>
+      </section>
+
+      <section id="terminal">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">05. chat</p>
+            <h2>Chat with kayes.ai</h2>
+            <p>
+              Ask about skills, projects, or experience — or leave a message and I’ll reply here.
+            </p>
+          </div>
+          <div class="glass chat-shell reveal">
+            <div class="chat-top">
+              <span class="chat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>kayes.ai</strong>
+                <span class="chat-sub">local portfolio agent</span>
               </div>
             </div>
-            <div class="right-contact">
-              <form action="" class="contact-form">
-                <div class="input-control i-c-2">
-                  <input type="text" required placeholder="YOUR NAME" />
-                  <input type="email" required placeholder="YOUR EMAIL" />
-                </div>
-                <div class="input-control">
-                  <input type="text" required placeholder="ENTER SUBJECT" />
-                </div>
-                <div class="input-control">
-                  <textarea
-                    name=""
-                    id=""
-                    cols="15"
-                    rows="8"
-                    placeholder="Message Here..."
-                  ></textarea>
-                </div>
-                <div class="submit-btn">
-                  <a href="#" class="main-btn">
-                    <span class="btn-text">Download CV</span>
-                    <span class="btn-icon"
-                      ><i class="fas fa-download"></i
-                    ></span>
-                  </a>
-                </div>
-              </form>
+            <div class="chat-log" id="term-log" aria-live="polite"></div>
+            <div class="chat-hints" id="chat-hints">
+              <button type="button" data-hint="help">help</button>
+              <button type="button" data-hint="skills">skills</button>
+              <button type="button" data-hint="projects">projects</button>
+              <button type="button" data-hint="Hi Kayes — saw your portfolio, interested in chatting.">message Kayes</button>
             </div>
+            <form class="chat-form" id="term-form" autocomplete="on">
+              <div class="chat-fields">
+                <label class="sr-only" for="chat-name">Your name</label>
+                <input id="chat-name" name="name" type="text" placeholder="Your name" required maxlength="80" />
+                <label class="sr-only" for="chat-contact">Email or phone</label>
+                <input id="chat-contact" name="contact" type="text" placeholder="Email or phone" required maxlength="120" />
+              </div>
+              <div class="chat-compose">
+                <label class="sr-only" for="term-input">Message</label>
+                <input
+                  id="term-input"
+                  name="cmd"
+                  spellcheck="true"
+                  placeholder="Ask something or type a message…"
+                  required
+                />
+                <button class="btn btn-primary" type="submit" id="chat-send">Send</button>
+              </div>
+            </form>
           </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="mono-label">06. contact</p>
+            <h2>Let’s build something</h2>
+            <p>Remote full-stack and real-time (WebRTC) roles. No forms — just reach out.</p>
+          </div>
+          <article class="glass contact-card reveal">
+            <p id="contact-availability"></p>
+            <div class="contact-actions" id="contact-actions"></div>
+            <p class="contact-note">Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette.</p>
+          </article>
         </div>
       </section>
     </main>
 
-    <div class="controls">
-      <div class="control active-btn" data-id="home">
-        <i class="fas fa-home"></i>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Shakhawath Hussain Kayes</span>
+        <span class="mono">built with plain HTML · CSS · JS · hosted on GitHub Pages</span>
       </div>
-      <div class="control" data-id="about">
-        <i class="fas fa-user"></i>
-      </div>
-      <div class="control" data-id="portfolio">
-        <i class="fas fa-briefcase"></i>
-      </div>
+    </footer>
 
-      <div class="control" data-id="contact">
-        <i class="fas fa-envelope-open"></i>
+    <aside class="status-widget" aria-live="polite">
+      <div class="row"><span class="dot">●</span><span id="status-avail">available for remote work</span></div>
+      <div class="row" id="status-time">Sylhet · --:--</div>
+    </aside>
+
+    <div class="palette-overlay" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+      <div class="palette">
+        <input id="palette-input" type="text" placeholder="Type a command…" aria-label="Filter commands" />
+        <ul class="palette-list" id="palette-list" role="listbox"></ul>
       </div>
     </div>
 
-    <script src="app.js"></script>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="js/content.js?v=5" defer></script>
+    <script src="js/particles.js?v=5" defer></script>
+    <script src="js/main.js?v=5" defer></script>
   </body>
 </html>
